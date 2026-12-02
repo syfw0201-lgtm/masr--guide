@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دليل مصر | Masr Guide — دليلك الشامل</title>
-<meta name="description" content="دليل مصر: منصة معلوماتية عربية تقدّم أدلة ومقالات في الوظائف، التعليم، التكنولوجيا، الخدمات الحكومية، والاقتصاد.">
+<meta name="description" content="دليل مصر: منصة معلوماتية عربية تقدّم أدلة ومقالات في الوظائف، التعليم، التكنولوجيا، الخدمات الحكومية، والاقتصاد — ومكتبة أغانٍ بروابط رسمية.">
 <meta name="theme-color" content="#101B35">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="دليل مصر | Masr Guide">
 <meta property="og:title" content="دليل مصر | Masr Guide">
-<meta property="og:description" content="دليلك الشامل للوظائف والتعليم والتكنولوجيا والخدمات الحكومية.">
+<meta property="og:description" content="دليلك الشامل للوظائف والتعليم والتكنولوجيا والخدمات الحكومية والموسيقى.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='10' fill='%23101B35'/><path d='M8 20 L14 12 L38 10 L40 18 L34 22 L36 34 L24 38 L14 34 L10 28 Z' fill='%232563EB'/><circle cx='24' cy='22' r='2.5' fill='%2338BDF8'/><path d='M24 26 V32' stroke='%2338BDF8' stroke-width='2.5' stroke-linecap='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,15 +74,12 @@ tailwind.config = {
   .ad-slot { display:flex; align-items:center; justify-content:center; min-height:90px; border:1px dashed #CBD5E1; border-radius:12px; background:repeating-linear-gradient(45deg,#F8FAFC,#F8FAFC 10px,#F1F5F9 10px,#F1F5F9 20px); color:#94A3B8; font-size:.8rem; font-weight:600; letter-spacing:.05em; padding:1rem; text-align:center; }
 
   #mobileMenu { max-height:0; overflow:hidden; transition:max-height .35s ease; }
-  #mobileMenu.open { max-height:640px; }
+  #mobileMenu.open { max-height:800px; }
 
   .progress-bar { position:fixed; top:0; right:0; height:3px; background:linear-gradient(90deg,#2563EB,#38BDF8); z-index:60; width:0; transition:width .1s linear; }
 
   .spinner { display:inline-block; width:48px; height:48px; border:4px solid #E2E8F0; border-top-color:#2563EB; border-radius:50%; animation:spin 0.8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
-
-  .fade-in { animation: fadeIn .4s ease-out; }
-  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 
   .field-label { display:block; font-size:.875rem; font-weight:700; color:#334155; margin-bottom:.4rem; }
   .field-input { width:100%; padding:.65rem 1rem; border:1px solid #CBD5E1; border-radius:.6rem; background:#fff; color:#0F172A; font-size:.95rem; transition:border-color .15s, box-shadow .15s; }
@@ -92,13 +89,8 @@ tailwind.config = {
   .btn-primary:hover { background:#1d4ed8; }
   .btn-secondary { background:#F1F5F9; color:#334155; }
   .btn-secondary:hover { background:#E2E8F0; }
-  .btn-danger { background:#DC2626; color:#fff; }
-  .btn-danger:hover { background:#B91C1C; }
-  .btn-sm { padding:.4rem .8rem; font-size:.8rem; }
 
-  .tab-btn { padding:.6rem 1.2rem; border-radius:.6rem; font-weight:700; font-size:.9rem; color:#64748B; transition:all .2s; border:1px solid transparent; }
-  .tab-btn:hover { background:#F1F5F9; }
-  .tab-btn.active { background:#2563EB; color:#fff; border-color:#2563EB; }
+  .song-cover-bg { background-size:cover; background-position:center; background-color:#1e293b; }
 
   @media print { header, footer, .no-print, .ad-slot { display:none !important; } body { background:#fff; } }
 </style>
@@ -120,401 +112,195 @@ tailwind.config = {
 <script>
 window.MASR_SUPABASE = window.supabase.createClient(
   'https://yszvovxthsuizpfxhlhs.supabase.co',
-  'sb_publishable_L1CO-h9xIy6SA6Z0BvPB1g_RJrVkGDr'
+  'sb_publishable_L1CO-h9xIy6SA6Z0BvPB1g_RJvVkGDr'
 );
 </script>
 <script>
 (function () {
   'use strict';
 
-  /* ═══════════════════════════════════════════════════════════════
-     ADVERTISEMENT CONFIG
-     Ads are DISABLED by default. To enable:
-     1. Set ADS_ENABLED = true
-     2. Replace .ad-slot content with compliant ad network embed
-     3. Update Privacy Policy page
-     Never use deceptive, forced-redirect, gambling, or adult ads. */
-  const ADS_ENABLED = false;
-  const SITE_URL = location.origin + location.pathname;
-
-  /* ═══════════════════════════════════════════════════════════════
-     DEMO DATA
-     ⚠️ ALL ARTICLES ARE DEMO CONTENT (محتوى تجريبي).
-     They do NOT represent real jobs, announcements, deadlines,
-     statistics, or official sources.
-     Replace with verified editorial content before publishing. */
-
-  const DEFAULT_CATEGORIES = [
-    { slug:'jobs', name:'الوظائف وفرص العمل', icon:'💼', color:'#2563EB', gradient:'from-blue-500 via-blue-600 to-blue-800', desc:'كل ما يخص الوظائف الحكومية والقطاع الخاص وفرص التدريب والتطوير المهني.' },
-    { slug:'education', name:'التعليم', icon:'🎓', color:'#059669', gradient:'from-emerald-500 via-emerald-600 to-emerald-800', desc:'أخبار المدارس والجامعات والمنح الدراسية والأدلة التعليمية.' },
-    { slug:'tech', name:'التكنولوجيا والذكاء الاصطناعي', icon:'🤖', color:'#7C3AED', gradient:'from-violet-500 via-violet-600 to-violet-800', desc:'أدوات الذكاء الاصطناعي وشروحات ChatGPT وGemini والتطبيقات المفيدة.' },
-    { slug:'gov', name:'الخدمات الحكومية', icon:'🏛️', color:'#EA580C', gradient:'from-orange-500 via-orange-600 to-orange-800', desc:'شروحات الخدمات الحكومية الرقمية والمستندات المطلوبة والروابط الرسمية.' },
-    { slug:'economy', name:'الاقتصاد والحياة اليومية', icon:'💰', color:'#0891B2', gradient:'from-cyan-500 via-cyan-600 to-cyan-800', desc:'معلومات مالية عملية وأدلة المستهلك والخدمات العامة اليومية.' }
-  ];
-
-  const DEFAULT_AUTHORS = [
-    { id:'team', name:'فريق دليل مصر', role:'هيئة التحرير' },
-    { id:'sara', name:'سارة محمد', role:'محررة تعليم' },
-    { id:'ahmed', name:'أحمد فتحي', role:'محرر تكنولوجيا' },
-    { id:'mona', name:'منى حسن', role:'محررة خدمات' }
-  ];
-
-  const DEFAULT_ARTICLES = [
-    {
-      id:'cv-writing', slug:'how-to-write-professional-cv',
-      title:'كيف تكتب سيرة ذاتية احترافية تجذب أصحاب العمل',
-      excerpt:'دليل عملي لبناء سيرة ذاتية واضحة ومنظمة تُبرز خبراتك وتزيد فرصك في الوصول إلى مرحلة المقابلة.',
-      category:'jobs', author:'سارة محمد', authorId:'sara',
-      date:'2025-02-10', updated:'2025-02-18', featured:true, views:12450,
-      content:`
-        <h2>مقدمة</h2>
-        <p>السيرة الذاتية هي أول انطباع يكوّنه صاحب العمل عنك، لذلك يجب أن تكون واضحة ومنظّمة ومكتوبة بعناية. هذا المقال يقدّم إرشادات عملية عامة لتحسين سيرتك الذاتية.</p>
-        <h2>العناصر الأساسية للسيرة الذاتية</h2>
-        <ul>
-          <li><strong>بيانات التواصل:</strong> الاسم، رقم الهاتف، البريد الإلكتروني.</li>
-          <li><strong>الملخص المهني:</strong> فقرة قصيرة من 3–4 أسطر تلخّص خبراتك وأهدافك.</li>
-          <li><strong>الخبرة العملية:</strong> من الأحدث إلى الأقدم مع وصف مختصر للمهام والإنجازات.</li>
-          <li><strong>التعليم:</strong> المؤهلات الدراسية والدورات ذات الصلة.</li>
-          <li><strong>المهارات:</strong> تقسيمها إلى مهارات تقنية وشخصية.</li>
-        </ul>
-        <h2>نصائح التنسيق</h2>
-        <ul>
-          <li>حافظ على صفحتين كحد أقصى للخبرات المتوسطة.</li>
-          <li>استخدم خطًا واحدًا واضحًا بحجم مقروء.</li>
-          <li>اترك مسافات بيضاء كافية بين الأقسام.</li>
-          <li>احفظ الملف بصيغة PDF لضمان ثبات التنسيق.</li>
-        </ul>
-        <h2>أخطاء شائعة يجب تجنّبها</h2>
-        <ul>
-          <li>الأخطاء الإملائية والنحوية.</li>
-          <li>المبالغة أو إضافة خبرات غير حقيقية.</li>
-          <li>استخدام بريد إلكتروني غير احترافي.</li>
-          <li>إرسال نفس السيرة لكل الوظائف دون تخصيص.</li>
-        </ul>
-        <blockquote>نصيحة: خصّص سيرتك لكل وظيفة، وأبرِز المهارات التي تطلبها الوظيفة صراحةً.</blockquote>
-        <h2>الخلاصة</h2>
-        <p>السيرة الذاتية الجيدة هي التي تُقرأ في أقل من دقيقة وتترك انطباعًا واضحًا. راجع سيرتك أكثر من مرة، واطلب من شخص موثوق مراجعتها قبل الإرسال.</p>
-      `
-    },
-    {
-      id:'interview-prep', slug:'interview-preparation-guide',
-      title:'خطوات الاستعداد للمقابلة الشخصية بنجاح',
-      excerpt:'قائمة عملية لتحضير نفسك للمقابلة الشخصية: البحث عن الشركة، تجهيز الإجابات، والتعامل مع الأسئلة الصعبة.',
-      category:'jobs', author:'فريق دليل مصر', authorId:'team',
-      date:'2025-02-05', updated:'2025-02-12', views:8320,
-      content:`
-        <h2>مقدمة</h2>
-        <p>الاستعداد الجيد هو الفارق الأكبر بين مرشح مرتبك ومرشح واثق. هذه الخطوات تساعدك على الدخول إلى المقابلة بثقة وهدوء.</p>
-        <h2>قبل المقابلة</h2>
-        <ul>
-          <li>ابحث عن الشركة ومجال عملها ومنتجاتها.</li>
-          <li>اقرأ الوصف الوظيفي جيدًا وحدد المهارات المطلوبة.</li>
-          <li>جهّز إجابات لأسئلة شائعة مثل: حدثني عن نفسك، ونقاط قوتك.</li>
-          <li>جهّز أسئلة تسألها للمُحاوِر.</li>
-        </ul>
-        <h2>أثناء المقابلة</h2>
-        <ul>
-          <li>ابدأ بتحية بسيطة وابتسامة.</li>
-          <li>استمع للسؤال كاملًا قبل الإجابة.</li>
-          <li>استخدم أسلوب STAR: الموقف، المهمة، الإجراء، النتيجة.</li>
-          <li>كن صادقًا إذا لم تعرف الإجابة.</li>
-        </ul>
-        <h2>بعد المقابلة</h2>
-        <p>أرسل رسالة شكر موجزة خلال 24 ساعة، وراجع أداءك لتحسينه في المقابلة التالية.</p>
-        <h2>الخلاصة</h2>
-        <p>التحضير المسبق والصدق والهدوء هي مفاتيح النجاح في أي مقابلة شخصية.</p>
-      `
-    },
-    {
-      id:'choosing-major', slug:'choosing-university-major',
-      title:'كيف تختار تخصصك الجامعي المناسب',
-      excerpt:'إرشادات لاختيار التخصص الجامعي بناءً على الميول الشخصية وسوق العمل، دون ضغط من الآخرين.',
-      category:'education', author:'سارة محمد', authorId:'sara',
-      date:'2025-01-28', updated:'2025-02-08', views:6780,
-      content:`
-        <h2>مقدمة</h2>
-        <p>اختيار التخصص الجامعي قرار مهم لكنه ليس نهائيًا. الأهم أن تختار بناءً على فهم واضح لنفسك وللخيارات المتاحة.</p>
-        <h2>اعرف نفسك أولًا</h2>
-        <ul>
-          <li>ما المواد الدراسية التي استمتعت بها؟</li>
-          <li>ما المهارات التي تبرع فيها بشكل طبيعي؟</li>
-          <li>ما نوع الحياة المهنية التي تتخيلها لنفسك؟</li>
-        </ul>
-        <h2>ابحث عن التخصص</h2>
-        <ul>
-          <li>اقرأ عن المواد الدراسية في كل تخصص.</li>
-          <li>تعرّف على مجالات العمل المتاحة للخريجين.</li>
-          <li>تحدث مع طلاب في سنوات أعلى أو خريجين.</li>
-        </ul>
-        <h2>استشر أهل الخبرة</h2>
-        <p>الاستشارة مفيدة، لكن القرار النهائي يجب أن يكون لك أنت، لأنك من سيدرس ويعمل في هذا المجال.</p>
-        <h2>الخلاصة</h2>
-        <p>اختر تخصصًا يتوافق مع قدراتك واهتماماتك، وتذكّر أن التعليم المستمر يمكن أن يفتح لك مجالات جديدة في المستقبل.</p>
-      `
-    },
-    {
-      id:'thanaweya-prep', slug:'thanaweya-exam-preparation',
-      title:'نصائح عملية للاستعداد لامتحانات الثانوية العامة',
-      excerpt:'خطة مذاكرة واقعية، إدارة وقت، ونصائح للصحة النفسية خلال فترة الامتحانات.',
-      category:'education', author:'سارة محمد', authorId:'sara',
-      date:'2025-01-20', updated:'2025-02-01', views:9840,
-      content:`
-        <h2>مقدمة</h2>
-        <p>فترة الثانوية العامة مرحلة ضاغطة، لكن التخطيط الجيد يجعلها أكثر قابلية للتحكم.</p>
-        <h2>خطة المذاكرة</h2>
-        <ul>
-          <li>قسّم المنهج على الأسابيع المتبقية بشكل واقعي.</li>
-          <li>خصص وقتًا للمراجعة وليس للدراسة الجديدة فقط.</li>
-          <li>استخدم تقنية بومودورو (25 دقيقة دراسة، 5 دقائق راحة).</li>
-        </ul>
-        <h2>إدارة الوقت</h2>
-        <ul>
-          <li>ذاكر في الأوقات التي تكون فيها أكثر تركيزًا.</li>
-          <li>ابعد الهاتف أثناء المذاكرة أو ضعه في وضع الطيران.</li>
-          <li>خذ قسطًا كافيًا من النوم كل ليلة.</li>
-        </ul>
-        <h2>الصحة النفسية</h2>
-        <ul>
-          <li>مارس رياضة خفيفة يوميًا.</li>
-          <li>تحدث مع أسرتك أو أصدقائك عند الشعور بالضغط.</li>
-          <li>تذكر أن الامتحانات ليست نهاية العالم.</li>
-        </ul>
-        <h2>الخلاصة</h2>
-        <p>الاستمرارية أفضل من الدراسة المكثفة قبل الامتحان بيوم. ابدأ مبكرًا، وراجع باستمرار.</p>
-      `
-    },
-    {
-      id:'free-ai-tools', slug:'best-free-ai-tools',
-      title:'أدوات الذكاء الاصطناعي المجانية التي يمكنك تجربتها',
-      excerpt:'جولة عامة في فئات أدوات الذكاء الاصطناعي المجانية وأمثلة على استخداماتها المفيدة.',
-      category:'tech', author:'أحمد فتحي', authorId:'ahmed',
-      date:'2025-02-14', updated:'2025-02-20', featured:true, views:15600,
-      content:`
-        <h2>مقدمة</h2>
-        <p>أدوات الذكاء الاصطناعي أصبحت جزءًا من العمل اليومي لكثيرين. هذه جولة عامة في فئاتها، دون تفضيل منتج على آخر.</p>
-        <h2>أدوات المحادثة</h2>
-        <p>تساعدك على تلخيص النصوص وشرح مفاهيم وصياغة رسائل وتوليد أفكار. من أمثلتها ChatGPT وGemini وClaude، ولكل منها خطة مجانية بحدود استخدام.</p>
-        <h2>أدوات الصور</h2>
-        <p>تُستخدم لإنشاء صور توضيحية أو تصاميم بسيطة. تحقّق من شروط الاستخدام والترخيص قبل الاستخدام التجاري.</p>
-        <h2>أدوات الكتابة والإنتاجية</h2>
-        <p>تساعدك على تحسين الصياغة وتنظيم الملاحظات وتحويل النصوص إلى صيغ مختلفة.</p>
-        <h2>نصائح عامة</h2>
-        <ul>
-          <li>لا تُدخل بيانات شخصية أو سرية في هذه الأدوات.</li>
-          <li>راجع المخرجات دائمًا، فقد تحتوي على أخطاء.</li>
-          <li>اقرأ شروط الاستخدام وسياسة الخصوصية.</li>
-        </ul>
-        <h2>الخلاصة</h2>
-        <p>الذكاء الاصطناعي أداة مساعدة، وليس بديلًا عن التفكير النقدي أو المراجعة البشرية.</p>
-      `
-    },
-    {
-      id:'gemini-daily', slug:'gemini-daily-usage-guide',
-      title:'كيف تستخدم Gemini في مهامك اليومية',
-      excerpt:'شرح عام لأسلوب التعامل مع Gemini في المهام اليومية بأسلوب آمن وفعّال.',
-      category:'tech', author:'أحمد فتحي', authorId:'ahmed',
-      date:'2025-02-12', updated:'2025-02-17', views:7200,
-      content:`
-        <h2>ما هو Gemini؟</h2>
-        <p>Gemini هو مساعد ذكاء اصطناعي من Google يمكنه فهم النصوص والصور وتوليد ردود. التفاصيل الدقيقة عن الميزات المتاحة تختلف حسب المنطقة والاشتراك — راجع الموقع الرسمي لمعرفة الخطط الحالية.</p>
-        <h2>كيف تبدأ</h2>
-        <ol>
-          <li>افتح الموقع الرسمي أو التطبيق.</li>
-          <li>سجّل الدخول بحسابك.</li>
-          <li>اكتب سؤالك أو الصق النص المراد التعامل معه.</li>
-        </ol>
-        <h2>استخدامات يومية</h2>
-        <ul>
-          <li>تلخيص مقال طويل.</li>
-          <li>صياغة مسودة بريد إلكتروني.</li>
-          <li>شرح مفهوم معقد بأسلوب مبسّط.</li>
-          <li>توليد أفكار لمشروع أو محتوى.</li>
-        </ul>
-        <h2>نصائح للاستخدام الفعّال</h2>
-        <ul>
-          <li>اكتب طلبك بوضوح وحدد الشكل المطلوب للناتج.</li>
-          <li>راجع المخرجات قبل استخدامها.</li>
-          <li>لا تُدخل بيانات شخصية أو حساسة.</li>
-        </ul>
-        <h2>الخلاصة</h2>
-        <p>Gemini أداة مفيدة للسرعة والإنتاجية، لكنها تحتاج تفكيرًا نقديًا وتحققًا من المعلومات.</p>
-      `
-    },
-    {
-      id:'account-safety', slug:'online-account-security',
-      title:'حماية حساباتك على الإنترنت: دليل مبسّط',
-      excerpt:'خطوات عملية أساسية لتأمين حساباتك الرقمية بعيدًا عن التعقيد.',
-      category:'tech', author:'أحمد فتحي', authorId:'ahmed',
-      date:'2025-01-25', views:5400,
-      content:`
-        <h2>مقدمة</h2>
-        <p>حساباتك الرقمية تحمل معلومات شخصية مهمة، وحمايتها ليست صعبة إذا اتبعت خطوات بسيطة.</p>
-        <h2>كلمات مرور قوية</h2>
-        <ul>
-          <li>استخدم كلمة مرور طويلة وفريدة لكل حساب.</li>
-          <li>لا تستخدم تواريخ ميلاد أو أسماء سهلة التخمين.</li>
-          <li>فكّر في استخدام مدير كلمات مرور موثوق.</li>
-        </ul>
-        <h2>التحقق بخطوتين</h2>
-        <p>فعّل خاصية التحقق بخطوتين في جميع حساباتك المهمة.</p>
-        <h2>التعرف على الاحتيال</h2>
-        <ul>
-          <li>لا تنقر على روابط مشبوهة في رسائل غير معروفة.</li>
-          <li>لا تُشارك رموز التحقق مع أي شخص.</li>
-          <li>تحقق من هوية المرسل عبر وسيلة أخرى قبل الرد على طلبات حساسة.</li>
-        </ul>
-        <h2>الخلاصة</h2>
-        <p>الأمان الرقمي عادة يومية، وليس إجراءً مرة واحدة.</p>
-      `
-    },
-    {
-      id:'gov-services', slug:'digital-government-services',
-      title:'دليل عام للخدمات الحكومية الرقمية',
-      excerpt:'شرح عام لكيفية التعامل مع الخدمات الحكومية الرقمية وما تحتاجه عادةً من مستندات.',
-      category:'gov', author:'منى حسن', authorId:'mona',
-      date:'2025-02-08', updated:'2025-02-19', featured:true, views:11200,
-      content:`
-        <h2>مقدمة</h2>
-        <p>تتوسع الجهات الحكومية في تقديم خدماتها رقميًا لتوفير الوقت والجهد. هذا الدليل يوضح الخطوات العامة، وليست بديلًا عن المعلومات الرسمية.</p>
-        <blockquote>تنبيه: المعلومات أدناه إرشادية عامة. تحقّق دائمًا من الموقع الرسمي للجهة المعنية لمعرفة المتطلبات والإجراءات المحدثة.</blockquote>
-        <h2>ما هي الخدمات الرقمية؟</h2>
-        <p>هي خدمات يمكن طلبها أو متابعتها عبر المواقع الرسمية أو التطبيقات المعتمدة دون الحاجة للذهاب إلى مقر الجهة في كل مرة.</p>
-        <h2>خطوات الاستخدام العامة</h2>
-        <ol>
-          <li>افتح الموقع الرسمي للجهة (تأكد من الرابط الرسمي).</li>
-          <li>أنشئ حسابًا أو سجّل الدخول.</li>
-          <li>اختر الخدمة المطلوبة واقرأ المتطلبات.</li>
-          <li>ارفع المستندات المطلوبة وأكمل البيانات.</li>
-          <li>تابع حالة الطلب عبر الحساب.</li>
-        </ol>
-        <h2>مستندات مطلوبة عادةً</h2>
-        <ul>
-          <li>صورة من بطاقة الرقم القومي.</li>
-          <li>مستند يثبت صلة القرابة (عند التقديم نيابة عن شخص آخر).</li>
-          <li>مستندات تخص الخدمة المطلوبة.</li>
-        </ul>
-        <h2>نصائح الأمان</h2>
-        <ul>
-          <li>لا تُشارك بياناتك مع مواقع غير رسمية.</li>
-          <li>تأكد من وجود HTTPS في شريط العنوان.</li>
-          <li>احتفظ بأرقام الطلبات والإيصالات.</li>
-        </ul>
-        <h2>الخلاصة</h2>
-        <p>الخدمات الرقمية توفّر الوقت، لكن التحقق من المصدر الرسمي أمر ضروري في كل خطوة.</p>
-      `
-    },
-    {
-      id:'family-budget', slug:'family-monthly-budget',
-      title:'إدارة ميزانية الأسرة الشهرية: دليل عملي',
-      excerpt:'خطوات بسيطة لتخطيط مصاريف الأسرة الشهرية وتقليل الهدر المالي.',
-      category:'economy', author:'منى حسن', authorId:'mona',
-      date:'2025-02-03', updated:'2025-02-15', featured:true, views:13200,
-      content:`
-        <h2>مقدمة</h2>
-        <p>الميزانية الشهرية هي أداة لضبط المصاريف وتحقيق أهداف مالية بسيطة، وليست قيدًا على حريتك.</p>
-        <h2>قاعدة 50/30/20</h2>
-        <ul>
-          <li><strong>50%</strong> للاحتياجات الأساسية (إيجار، فواتير، طعام).</li>
-          <li><strong>30%</strong> للرغبات (ترفيه، مطاعم).</li>
-          <li><strong>20%</strong> للادخار وسداد الديون.</li>
-        </ul>
-        <p>النسب يمكن تعديلها حسب ظروفك، لكن المبدأ هو وضوح التوزيع.</p>
-        <h2>خطوات عملية</h2>
-        <ol>
-          <li>سجّل مصاريفك لمدة شهر كامل لمعرفة نمط الإنفاق.</li>
-          <li>حدّد المصاريف الثابتة والمتغيرة.</li>
-          <li>ضع سقفًا لكل فئة.</li>
-          <li>راجع الميزانية أسبوعيًا.</li>
-        </ol>
-        <h2>أدوات مساعدة</h2>
-        <p>يمكنك استخدام تطبيقات إدارة الميزانية أو جدول بيانات بسيط على هاتفك.</p>
-        <h2>الخلاصة</h2>
-        <p>الميزانية عادة تُبنى بالتدريج. ابدأ بخطوة صغيرة والتزم بها.</p>
-      `
-    },
-    {
-      id:'electricity-saving', slug:'electricity-saving-tips',
-      title:'نصائح لترشيد استهلاك الكهرباء في المنزل',
-      excerpt:'إجراءات بسيطة يمكن تطبيقها يوميًا لتقليل فاتورة الكهرباء.',
-      category:'economy', author:'منى حسن', authorId:'mona',
-      date:'2025-01-18', updated:'2025-02-04', views:9100,
-      content:`
-        <h2>مقدمة</h2>
-        <p>ترشيد الكهرباء يوفّر المال ويحمي الأجهزة. هذه نصائح عملية بسيطة يمكن تطبيقها في أي منزل.</p>
-        <h2>أجهزة تستهلك أكثر</h2>
-        <ul>
-          <li>التكييف والمكيفات.</li>
-          <li>السخانات الكهربائية.</li>
-          <li>الغسالات والمجففات.</li>
-          <li>الثلاجات القديمة.</li>
-        </ul>
-        <h2>عادات يومية</h2>
-        <ul>
-          <li>اضبط درجة التكييف على 24–26 درجة.</li>
-          <li>أطفئ الأجهزة غير المستخدمة من زر الطاقة.</li>
-          <li>استخدم الإضاءة الموفرة LED.</li>
-          <li>اغسل الملابس بحمولة كاملة.</li>
-        </ul>
-        <h2>أجهزة موفرة</h2>
-        <p>عند شراء جهاز جديد، تحقق من ملصق كفاءة الطاقة واختر الفئة الأعلى كفاءة.</p>
-        <h2>الخلاصة</h2>
-        <p>تغيير عادات صغيرة يمكن أن يُحدث فرقًا واضحًا في فاتورتك الشهرية.</p>
-      `
-    }
-  ];
-
-  /* ═══════════════════════════════════════════════════════════════
-     STORAGE LAYER */
-  // Supabase is the source of truth. No article, category, or author data is stored in localStorage.
   const db = window.MASR_SUPABASE;
-  let remoteArticles = [], remoteCategories = [], remoteAuthors = [], remotePages = [];
-  const getArticles = () => remoteArticles;
-  const saveArticles = () => false;
-  const getCategories = () => remoteCategories;
-  const saveCategories = () => false;
-  const getAuthors = () => remoteAuthors;
-  const saveAuthors = () => false;
-  async function loadRemoteContent() {
-    const [catsRes, authorsRes, articlesRes, pagesRes] = await Promise.all([
-      db.from('categories').select('*').order('name'),
-      db.from('authors').select('*').order('name'),
-      db.from('articles').select('*, categories(slug,name), authors(name)').eq('status','published').order('published_at',{ascending:false}),
-      db.from('site_pages').select('*').eq('is_published',true)
-    ]);
-    for (const r of [catsRes, authorsRes, articlesRes, pagesRes]) if (r.error) throw r.error;
-    remoteCategories = (catsRes.data || []).map(c => ({...c, desc:c.description || ''}));
-    remoteAuthors = authorsRes.data || [];
-    remoteArticles = (articlesRes.data || []).map(a => ({
-      id:a.id, slug:a.slug, title:a.title, excerpt:a.excerpt || '', content:a.content || '',
-      category:a.categories?.slug || '', author:a.authors?.name || '', authorId:a.author_id,
-      date:(a.published_at || a.created_at || '').slice(0,10), updated:(a.updated_at || '').slice(0,10),
-      featured:!!a.featured, views:Number(a.views || 0), seoTitle:a.seo_title || '', seoDesc:a.seo_description || '',
-      imageType:a.featured_image ? 'url' : null, imageValue:a.featured_image || ''
-    }));
-    remotePages = pagesRes.data || [];
-  }
 
-  /* ═══════════════════════════════════════════════════════════════
+  /* ══════════════════════════════════════════════════
+     STATE */
+  let remoteArticles = [], remoteCategories = [], remoteAuthors = [], remotePages = [];
+  let remoteSongs = [];
+  let siteSettings = {};
+  let contentLoaded = false;
+  let contentError = null;
+
+  const getArticles   = () => remoteArticles;
+  const getCategories = () => remoteCategories;
+  const getSongs      = () => remoteSongs;
+
+  /* ══════════════════════════════════════════════════
+     MUSIC CATEGORIES CONSTANT */
+  const MCATS = [
+    { slug:'egyptian', name:'مصري',    icon:'🇪🇬', color:'#DC2626', gradient:'from-red-500 via-red-600 to-red-800' },
+    { slug:'arabic',   name:'عربي',    icon:'🌍', color:'#059669', gradient:'from-emerald-500 via-emerald-600 to-emerald-800' },
+    { slug:'gulf',     name:'خليجي',   icon:'🏜️', color:'#D97706', gradient:'from-amber-500 via-amber-600 to-amber-800' },
+    { slug:'classic',  name:'كلاسيكي', icon:'🎻', color:'#7C3AED', gradient:'from-purple-500 via-purple-600 to-purple-800' },
+    { slug:'other',    name:'أخرى',    icon:'🎵', color:'#64748B', gradient:'from-slate-500 via-slate-600 to-slate-800' }
+  ];
+  const catMeta = (slug) => MCATS.find(c => c.slug===slug) || MCATS[4];
+
+  /* ══════════════════════════════════════════════════
      HELPERS */
   const ESC = (s) => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   function fmtDate(iso) { if (!iso) return ''; const d = new Date(iso); if (isNaN(d)) return iso; return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; }
   function readTime(html) { const t = String(html||'').replace(/<[^>]+>/g,' '); const w = t.trim().split(/\s+/).filter(Boolean).length; return Math.max(1, Math.round(w/200)); }
   function normAr(s) {
-    return String(s||'').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه').replace(/ـ/g,'').toLowerCase();
+    return String(s||'').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه').replace(/ـ/g,'').toLowerCase().trim();
   }
-  function slugify(s) {
-    return String(s||'').trim().replace(/\s+/g,'-').replace(/[^\p{L}\p{N}-]/gu,'').toLowerCase() || ('article-'+Date.now());
+  function getSessionId() {
+    let sid = sessionStorage.getItem('mg_session');
+    if (!sid) {
+      sid = (crypto && crypto.randomUUID) ? crypto.randomUUID() : 'sid-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+      sessionStorage.setItem('mg_session', sid);
+    }
+    return sid;
   }
   function catOf(slug) { return getCategories().find(c => c.slug === slug) || { slug:'', name:'', icon:'📄', color:'#64748B', gradient:'from-slate-500 to-slate-700', desc:'' }; }
   function artBySlug(slug) { return getArticles().find(a => a.slug === slug) || null; }
   function artsInCat(slug) { return getArticles().filter(a => a.category === slug); }
-  function latest(n) { return getArticles().slice().sort((a,b) => new Date(b.date||0) - new Date(a.date||0)).slice(0, n||9999); }
-  function popular(n) { return getArticles().slice().sort((a,b) => (b.views||0) - (a.views||0)).slice(0, n||9999); }
-  function featured(n) { return getArticles().filter(a => a.featured).slice(0, n||9999); }
+  function latest(n)  { return getArticles().slice().sort((a,b)=> new Date(b.date||0)-new Date(a.date||0)).slice(0, n||9999); }
+  function popular(n) { return getArticles().slice().sort((a,b)=> (b.views||0)-(a.views||0)).slice(0, n||9999); }
+  function featuredA(n) { return getArticles().filter(a => a.featured).slice(0, n||9999); }
 
+  /* ══════════════════════════════════════════════════
+     MUSIC HELPERS */
+  function scoreSongs(songs, rawQuery) {
+    const q = normAr(rawQuery);
+    if (!q) return songs.slice();
+    const toks = q.split(/\s+/).filter(Boolean);
+    return songs.map(s => {
+      const nt  = normAr(s.title);
+      const nte = normAr(s.title_en);
+      const na  = normAr(s.artist);
+      const nae = normAr(s.artist_en);
+      const nal = normAr(s.album);
+      let score = 0;
+      toks.forEach(t => {
+        if (nt === t)              score += 100;
+        else if (nt.startsWith(t)) score += 55;
+        else if (nt.includes(t))   score += 35;
+        if (nte === t)             score += 80;
+        else if (nte.includes(t))  score += 25;
+        if (na === t)              score += 45;
+        else if (na.includes(t))   score += 18;
+        if (nae.includes(t))       score += 15;
+        if (nal.includes(t))       score += 12;
+        if (normAr(s.category||'').includes(t)) score += 5;
+      });
+      return { ...s, _score: score };
+    }).sort((a,b) => b._score - a._score || (b.views||0) - (a.views||0));
+  }
+
+  async function searchSongs(query, filters) {
+    filters = filters || {};
+    const nq = normAr(query);
+    let q = db.from('songs')
+      .select('id,slug,title,title_en,artist,artist_en,album,category,cover_url,release_date,views,listen_url,download_url,download_licensed,featured')
+      .eq('status','published');
+
+    if (nq) q = q.ilike('search_text', `%${nq}%`);
+    if (filters.category) q = q.eq('category', filters.category);
+    if (filters.artist)   q = q.ilike('artist', `%${filters.artist}%`);
+    if (filters.album)    q = q.ilike('album',  `%${filters.album}%`);
+    if (filters.era === 'modern')  q = q.gte('release_date', '2015-01-01');
+    if (filters.era === 'classic') q = q.lt('release_date',  '2015-01-01');
+
+    q = q.order('views', { ascending:false }).limit(60);
+    const { data, error } = await q;
+    if (error) throw error;
+    return scoreSongs(data || [], query);
+  }
+
+  async function suggestSongs(prefix, limit) {
+    const nq = normAr(prefix);
+    if (!nq || nq.length < 1) return [];
+    const { data, error } = await db.from('songs')
+      .select('slug,title,artist,cover_url')
+      .eq('status','published')
+      .ilike('search_text', `%${nq}%`)
+      .order('views', { ascending:false })
+      .limit(limit || 8);
+    if (error) return [];
+    return data || [];
+  }
+
+  async function getSongsByCategory(cat, limit) {
+    const { data, error } = await db.from('songs')
+      .select('id,slug,title,artist,album,category,cover_url,release_date,views,download_licensed')
+      .eq('status','published').eq('category', cat)
+      .order('views',{ascending:false}).limit(limit||40);
+    if (error) throw error;
+    return data || [];
+  }
+
+  async function getFeaturedSongs(limit) {
+    const { data, error } = await db.from('songs')
+      .select('id,slug,title,artist,album,category,cover_url,release_date,views')
+      .eq('status','published').eq('featured', true)
+      .order('views',{ascending:false}).limit(limit||8);
+    if (error) throw error;
+    return data || [];
+  }
+
+  async function getSongBySlug(slug) {
+    const { data, error } = await db.from('songs')
+      .select('*').eq('slug', slug).eq('status','published').maybeSingle();
+    if (error) throw error;
+    return data;
+  }
+
+  async function getRelatedSongs(song, limit) {
+    const { data, error } = await db.from('songs')
+      .select('id,slug,title,artist,cover_url,category,download_licensed')
+      .eq('status','published')
+      .neq('slug', song.slug)
+      .or(`category.eq.${song.category},artist.eq.${song.artist}`)
+      .order('views',{ascending:false}).limit(limit||6);
+    if (error) return [];
+    return data || [];
+  }
+
+  async function trackSongView(songId) {
+    try {
+      const k = 'mg_song_view_'+songId;
+      if (sessionStorage.getItem(k)) return;
+      await db.from('song_views').insert({ song_id:songId, session_id:getSessionId() });
+      sessionStorage.setItem(k,'1');
+    } catch(_) {}
+  }
+  async function trackSongDownload(songId) {
+    try {
+      await db.from('song_downloads').insert({ song_id:songId, session_id:getSessionId() });
+    } catch(_) {}
+  }
+
+  /* ══════════════════════════════════════════════════
+     AD SYSTEM */
+  function adConfig() { return siteSettings.ads || { enabled:false }; }
+  function adsActive() { const c = adConfig(); return !!(c.enabled && c.adsense_client); }
+  function renderAdSlot(position, opts) {
+    const cfg = adConfig();
+    const slotId = cfg.slots && cfg.slots[position];
+    if (adsActive() && slotId) {
+      return `<div class="ad-wrap" data-position="${ESC(position)}">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="${ESC(cfg.adsense_client)}" data-ad-slot="${ESC(slotId)}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle=window.adsbygoogle||[]).push({})</script>
+      </div>`;
+    }
+    if (opts && opts.silent) return '';
+    return `<div class="ad-slot" aria-hidden="true">مساحة إعلانية — لم يتم ربط شبكة إعلانات بعد</div>`;
+  }
+
+  /* ══════════════════════════════════════════════════
+     ARTICLE SEARCH (existing) */
   function searchArticles(q, catSlug) {
-    const nq = normAr(q).trim();
+    const nq = normAr(q);
     let list = getArticles();
     if (catSlug) list = list.filter(a => a.category === catSlug);
     if (!nq) return list;
@@ -531,7 +317,40 @@ window.MASR_SUPABASE = window.supabase.createClient(
     }).filter(x => x.score > 0).sort((x,y) => y.score - x.score).map(x => x.a);
   }
 
-  /* ═══════════════════════════════════════════════════════════════
+  /* ══════════════════════════════════════════════════
+     DATA LOADING */
+  async function loadRemoteContent() {
+    const [catsRes, authorsRes, articlesRes, pagesRes] = await Promise.all([
+      db.from('categories').select('*').order('name'),
+      db.from('authors').select('*').order('name'),
+      db.from('articles').select('*, categories(slug,name), authors(name)').eq('status','published').order('published_at',{ascending:false}),
+      db.from('site_pages').select('*').eq('is_published',true)
+    ]);
+    for (const r of [catsRes, authorsRes, articlesRes, pagesRes]) if (r.error) throw r.error;
+
+    remoteCategories = (catsRes.data || []).map(c => ({...c, desc:c.description || ''}));
+    remoteAuthors = authorsRes.data || [];
+    remoteArticles = (articlesRes.data || []).map(a => ({
+      id:a.id, slug:a.slug, title:a.title, excerpt:a.excerpt || '', content:a.content || '',
+      category:a.categories?.slug || '', author:a.authors?.name || '', authorId:a.author_id,
+      date:(a.published_at || a.created_at || '').slice(0,10), updated:(a.updated_at || '').slice(0,10),
+      featured:!!a.featured, views:Number(a.views || 0), seoTitle:a.seo_title || '', seoDesc:a.seo_description || '',
+      imageType:a.featured_image ? 'url' : null, imageValue:a.featured_image || ''
+    }));
+    remotePages = pagesRes.data || [];
+
+    // Music & settings (optional — don't break if migration not yet run)
+    const [songsRes, settingsRes] = await Promise.all([
+      db.from('songs').select('id,slug,title,artist,album,category,cover_url,release_date,views,featured,download_licensed,published_at').eq('status','published').order('published_at',{ascending:false}),
+      db.from('site_settings').select('*')
+    ]);
+    if (!songsRes.error) remoteSongs = songsRes.data || [];
+    if (!settingsRes.error) siteSettings = Object.fromEntries((settingsRes.data || []).map(s => [s.key, s.value]));
+
+    contentLoaded = true;
+  }
+
+  /* ══════════════════════════════════════════════════
      ROUTER */
   function parseHash() {
     const hash = location.hash.slice(1) || '/';
@@ -541,15 +360,19 @@ window.MASR_SUPABASE = window.supabase.createClient(
     const parts = path.split('/').filter(Boolean);
     return { path, parts, query: new URLSearchParams(queryStr) };
   }
-  function navigate(hash) { location.hash = hash; }
   function go(hash) { if (location.hash === '#'+hash) route(); else location.hash = '#'+hash; }
 
   function route() {
     const { parts, query } = parseHash();
     const app = document.getElementById('app');
     app.innerHTML = '';
-    document.body.scrollTop = 0;
     window.scrollTo(0, 0);
+
+    if (!contentLoaded) return renderLoadingOrError(app, contentError);
+
+    // Reset dynamic SEO
+    document.title = 'دليل مصر | Masr Guide — دليلك الشامل';
+    document.querySelectorAll('script[data-dynamic-schema]').forEach(el => el.remove());
 
     if (parts.length === 0) return renderHome(app);
     const head = parts[0];
@@ -562,17 +385,28 @@ window.MASR_SUPABASE = window.supabase.createClient(
     if (head === 'privacy') return renderStatic(app, 'privacy');
     if (head === 'terms') return renderStatic(app, 'terms');
     if (head === 'admin') { location.href = 'admin.html'; return; }
+
+    // MUSIC
+    if (head === 'music') {
+      if (parts[1] === 'search') return renderMusicSearch(app, query);
+      if (parts[1] === 'category' && parts[2]) return renderMusicCategory(app, parts[2]);
+      if (parts[1] === 'artist' && parts[2])   return renderMusicArtist(app, parts[2]);
+      return renderMusicHub(app);
+    }
+    if (head === 'song' && parts[1])     return renderSongPage(app, parts[1]);
+    if (head === 'download' && parts[1]) return renderDownloadGate(app, parts[1]);
+
     return renderNotFound(app);
   }
 
-  /* ═══════════════════════════════════════════════════════════════
+  /* ══════════════════════════════════════════════════
      HEADER / FOOTER */
   function renderHeader() {
     const { parts } = parseHash();
     const path = parts[0] || '';
     const linkCls = (active) => `nav-link ${active?'active':''} px-3 py-2 text-sm font-bold text-slate-700 hover:text-blue-600 rounded-lg transition`;
     const cats = getCategories();
-    const html = `
+    document.getElementById('siteHeader').innerHTML = `
       <div class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex items-center justify-between h-16 lg:h-20">
@@ -593,6 +427,7 @@ window.MASR_SUPABASE = window.supabase.createClient(
             <nav class="hidden lg:flex items-center gap-1" aria-label="التنقل الرئيسي">
               <a href="#/" class="${linkCls(path==='')}">الرئيسية</a>
               <a href="#/articles" class="${linkCls(path==='articles')}">المقالات</a>
+              <a href="#/music" class="${linkCls(path==='music')}">🎵 الموسيقى</a>
               <div class="relative group">
                 <button class="nav-link px-3 py-2 text-sm font-bold text-slate-700 hover:text-blue-600 rounded-lg transition inline-flex items-center gap-1">
                   التصنيفات
@@ -621,6 +456,7 @@ window.MASR_SUPABASE = window.supabase.createClient(
             <nav class="py-4 border-t border-slate-100 flex flex-col gap-1" aria-label="التنقل على الجوال">
               <a href="#/" class="px-3 py-2.5 rounded-lg font-bold text-slate-800 hover:bg-slate-100">الرئيسية</a>
               <a href="#/articles" class="px-3 py-2.5 rounded-lg font-bold text-slate-800 hover:bg-slate-100">المقالات</a>
+              <a href="#/music" class="px-3 py-2.5 rounded-lg font-bold text-purple-700 hover:bg-purple-50">🎵 تنزيل الأغاني</a>
               ${cats.map(c => `<a href="#/category/${c.slug}" class="px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100">${c.icon} ${ESC(c.name)}</a>`).join('')}
               <a href="#/about" class="px-3 py-2.5 rounded-lg font-bold text-slate-800 hover:bg-slate-100">من نحن</a>
               <a href="#/contact" class="px-3 py-2.5 rounded-lg font-bold text-slate-800 hover:bg-slate-100">تواصل</a>
@@ -629,7 +465,6 @@ window.MASR_SUPABASE = window.supabase.createClient(
           </div>
         </div>
       </div>`;
-    document.getElementById('siteHeader').innerHTML = html;
     const btn = document.getElementById('mobileMenuBtn');
     const menu = document.getElementById('mobileMenu');
     if (btn && menu) btn.addEventListener('click', () => {
@@ -655,12 +490,13 @@ window.MASR_SUPABASE = window.supabase.createClient(
                   <div class="text-[10px] tracking-widest text-sky-400 uppercase font-bold">Masr Guide</div>
                 </div>
               </div>
-              <p class="text-sm leading-relaxed text-slate-400">منصة معلوماتية عربية تقدّم محتوى في الوظائف والتعليم والتكنولوجيا والخدمات الحكومية والاقتصاد.</p>
+              <p class="text-sm leading-relaxed text-slate-400">منصة معلوماتية عربية تقدّم محتوى في الوظائف والتعليم والتكنولوجيا والخدمات الحكومية والاقتصاد، ومكتبة أغانٍ بروابط رسمية.</p>
             </div>
             <div>
-              <h4 class="text-white font-bold mb-4">التصنيفات</h4>
+              <h4 class="text-white font-bold mb-4">الأقسام</h4>
               <ul class="space-y-2.5 text-sm">
                 ${cats.map(c => `<li><a href="#/category/${c.slug}" class="hover:text-sky-400 transition">${ESC(c.name)}</a></li>`).join('')}
+                <li><a href="#/music" class="hover:text-purple-300 transition">🎵 تنزيل الأغاني</a></li>
               </ul>
             </div>
             <div>
@@ -680,7 +516,7 @@ window.MASR_SUPABASE = window.supabase.createClient(
                 <li><a href="#/terms" class="hover:text-sky-400 transition">شروط الاستخدام</a></li>
               </ul>
               <div class="mt-6 p-3 rounded-lg bg-white/5 border border-white/10 text-xs leading-relaxed text-slate-400">
-                <strong class="text-slate-200">تنبيه:</strong> المحتوى المعروض تجريبي لأغراض العرض. تحقّق دائمًا من المصادر الرسمية.
+                <strong class="text-slate-200">تنبيه:</strong> المحتوى إرشادي. تحقّق دائمًا من المصادر الرسمية.
               </div>
             </div>
           </div>
@@ -692,13 +528,27 @@ window.MASR_SUPABASE = window.supabase.createClient(
       </footer>`;
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     REUSABLE COMPONENTS */
+  /* ══════════════════════════════════════════════════
+     SHARED COMPONENTS */
+  function initReveal() {
+    if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(el => el.classList.add('revealed')); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); io.unobserve(e.target); } }), { threshold:.1, rootMargin:'0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal:not(.revealed)').forEach(el => io.observe(el));
+  }
+  function initProgress() {
+    const bar = document.getElementById('progressBar');
+    if (!bar) return;
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const p = h > 0 ? (window.scrollY / h) * 100 : 0;
+      bar.style.width = p + '%';
+    }, { passive:true });
+  }
+
   function articleCard(a) {
     const c = catOf(a.category);
     const hasImg = a.imageType && a.imageValue;
-    const coverStyle = hasImg && a.imageType === 'url' ? `background-image:url('${ESC(a.imageValue)}');background-size:cover;background-position:center;`
-      : hasImg && a.imageType === 'base64' ? `background-image:url('${a.imageValue}');background-size:cover;background-position:center;` : '';
+    const coverStyle = hasImg ? `background-image:url('${ESC(a.imageValue)}');background-size:cover;background-position:center;` : '';
     const coverCls = hasImg ? '' : `bg-gradient-to-br ${c.gradient}`;
     return `
       <article class="reveal group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-blue-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
@@ -728,28 +578,120 @@ window.MASR_SUPABASE = window.supabase.createClient(
           <span class="text-3xl">${c.icon}</span>
           <h3 class="mt-3 text-xl font-black leading-tight">${ESC(c.name)}</h3>
           <p class="mt-2 text-sm text-white/85 line-clamp-2">${ESC(c.desc)}</p>
-          <div class="mt-4 flex items-center gap-2 text-xs font-bold text-white/90">
-            <span>${count} مقال</span><span class="opacity-60">←</span>
-          </div>
+          <div class="mt-4 flex items-center gap-2 text-xs font-bold text-white/90"><span>${count} مقال</span><span class="opacity-60">←</span></div>
         </div>
       </a>`;
   }
 
-  function adSlot() {
-    if (!ADS_ENABLED) return `<div class="ad-slot" aria-hidden="true">مساحة إعلانية — غير مُفعّلة</div>`;
-    return `<div class="ad-slot" aria-hidden="true">مساحة إعلانية</div>`;
+  function musicCard(s) {
+    const c = catMeta(s.category);
+    const cover = s.cover_url ? `background-image:url('${ESC(s.cover_url)}');` : '';
+    return `
+      <a href="#/song/${encodeURIComponent(s.slug)}"
+         class="reveal group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-purple-300 hover:shadow-xl hover:-translate-y-1 transition-all">
+        <div class="relative aspect-square bg-gradient-to-br ${c.gradient} song-cover-bg overflow-hidden" style="${cover}">
+          ${!s.cover_url ? `<div class="absolute inset-0 flex items-center justify-center text-6xl opacity-80">${c.icon}</div>` : ''}
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0"></div>
+          <div class="absolute top-3 right-3 px-2 py-1 rounded-full bg-white/95 text-xs font-bold" style="color:${c.color}">${c.icon} ${ESC(c.name)}</div>
+          ${s.featured ? `<div class="absolute top-3 left-3 px-2 py-1 rounded-full bg-amber-400 text-xs font-bold text-amber-900">⭐</div>` : ''}
+          <div class="absolute bottom-3 right-3 left-3">
+            <h3 class="text-white font-bold text-base leading-tight line-clamp-1">${ESC(s.title)}</h3>
+            <p class="text-white/85 text-xs mt-1 line-clamp-1">${ESC(s.artist)}</p>
+          </div>
+        </div>
+        <div class="p-3 flex items-center justify-between text-xs text-slate-500">
+          <span>${s.release_date ? fmtDate(s.release_date) : ''}</span>
+          <span>${(s.views||0).toLocaleString('ar-EG')} ▶</span>
+        </div>
+      </a>`;
   }
 
-  function initReveal() {
-    if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(el => el.classList.add('revealed')); return; }
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); io.unobserve(e.target); } }), { threshold:.1, rootMargin:'0px 0px -30px 0px' });
-    document.querySelectorAll('.reveal:not(.revealed)').forEach(el => io.observe(el));
+  /* ══════════════════════════════════════════════════
+     LOADING / ERROR */
+  function renderLoadingOrError(app, err) {
+    if (err) {
+      app.innerHTML = `<div class="max-w-2xl mx-auto my-16 p-6 rounded-2xl border border-red-200 bg-red-50 text-red-900">
+        <h1 class="font-black text-xl mb-2">تعذر الاتصال بقاعدة البيانات</h1>
+        <p class="text-sm leading-7 mb-4">لم نتمكن من تحميل محتوى دليل مصر. تحقق من اتصالك بالإنترنت، أو أعد المحاولة لاحقًا.</p>
+        <pre class="text-xs bg-white p-3 rounded border border-red-100 overflow-auto" dir="ltr">${ESC(String(err.message || err))}</pre>
+        <button onclick="location.reload()" class="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg font-bold">إعادة المحاولة</button>
+      </div>`;
+      return;
+    }
+    app.innerHTML = `<div class="flex items-center justify-center py-24"><div class="text-center">
+      <div class="spinner mb-4"></div>
+      <p class="text-slate-600 font-bold">جارٍ تحميل المحتوى...</p>
+    </div></div>`;
   }
 
-  /* ═══════════════════════════════════════════════════════════════
+  /* ══════════════════════════════════════════════════
+     MUSIC SEARCH BAR COMPONENT */
+  function musicSearchBar(initialQuery) {
+    const q = initialQuery || '';
+    return `
+      <div class="relative" id="musicSearchWrap">
+        <div class="flex items-center bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+          <svg class="w-5 h-5 ms-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          <input type="search" id="musicSearchInput" value="${ESC(q)}"
+                 placeholder="ابحث باسم الأغنية، الفنان، الألبوم..."
+                 class="flex-1 px-4 py-3.5 text-slate-800 placeholder-slate-400 bg-transparent focus:outline-none"
+                 autocomplete="off" aria-label="بحث الموسيقى" aria-autocomplete="list" aria-controls="musicSuggest">
+          <button type="button" id="musicSearchBtn" class="m-1.5 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl">بحث</button>
+        </div>
+        <div id="musicSuggest" class="hidden absolute z-40 top-full right-0 left-0 mt-2 bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden"></div>
+      </div>`;
+  }
+
+  function bindMusicSearchBar() {
+    const input = document.getElementById('musicSearchInput');
+    const btn   = document.getElementById('musicSearchBtn');
+    const sug   = document.getElementById('musicSuggest');
+    if (!input) return;
+    let timer = null, lastReq = 0;
+
+    const submit = () => {
+      const v = input.value.trim();
+      go('/music/search?q=' + encodeURIComponent(v));
+      sug.classList.add('hidden');
+    };
+    btn.addEventListener('click', submit);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); submit(); }
+      if (e.key === 'Escape') sug.classList.add('hidden');
+    });
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      const v = input.value.trim();
+      if (v.length < 1) { sug.classList.add('hidden'); return; }
+      timer = setTimeout(async () => {
+        const reqId = ++lastReq;
+        try {
+          const list = await suggestSongs(v, 8);
+          if (reqId !== lastReq) return;
+          if (!list.length) { sug.classList.add('hidden'); return; }
+          sug.innerHTML = list.map(s => `
+            <a href="#/song/${encodeURIComponent(s.slug)}" class="flex items-center gap-3 px-3 py-2 hover:bg-slate-50 transition">
+              <div class="w-10 h-10 rounded-lg bg-slate-100 shrink-0 song-cover-bg" style="${s.cover_url?`background-image:url('${ESC(s.cover_url)}')`:''}"></div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-bold text-slate-800 line-clamp-1">${ESC(s.title)}</div>
+                <div class="text-xs text-slate-500 line-clamp-1">${ESC(s.artist)}</div>
+              </div>
+            </a>`).join('');
+          sug.classList.remove('hidden');
+        } catch(_) { sug.classList.add('hidden'); }
+      }, 280);
+    });
+    document.addEventListener('click', e => {
+      const wrap = document.getElementById('musicSearchWrap');
+      if (wrap && !wrap.contains(e.target)) sug.classList.add('hidden');
+    });
+  }
+
+  /* ══════════════════════════════════════════════════
      VIEW: HOME */
   function renderHome(app) {
     const cats = getCategories();
+    const hasMusic = getSongs().length > 0;
     app.innerHTML = `
       <section class="hero-bg relative overflow-hidden">
         <div class="hero-grid absolute inset-0"></div>
@@ -757,13 +699,13 @@ window.MASR_SUPABASE = window.supabase.createClient(
           <div class="max-w-3xl mx-auto text-center">
             <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-sky-300 text-xs font-bold mb-6 backdrop-blur">
               <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
-              منصة معلوماتية مصرية موثوقة
+              منصة معلوماتية مصرية
             </span>
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight mb-6">
               دليلك الشامل<br><span class="bg-gradient-to-l from-sky-300 to-blue-400 bg-clip-text text-transparent">لكل ما تحتاجه في مصر</span>
             </h1>
             <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-9 max-w-2xl mx-auto">
-              أدلة ومقالات في الوظائف، التعليم، التكنولوجيا، الخدمات الحكومية، والاقتصاد — بمحتوى واضح.
+              أدلة ومقالات في الوظائف، التعليم، التكنولوجيا، الخدمات الحكومية، والاقتصاد — ومكتبة أغانٍ بروابط رسمية.
             </p>
             <form id="heroSearch" role="search" class="relative max-w-2xl mx-auto mb-8">
               <div class="relative flex items-center bg-white rounded-2xl shadow-2xl shadow-blue-900/30 overflow-hidden">
@@ -780,7 +722,21 @@ window.MASR_SUPABASE = window.supabase.createClient(
         </div>
       </section>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">${adSlot()}</div>
+      ${hasMusic ? `
+      <section class="bg-gradient-to-br from-[#1A0B2E] via-[#101B35] to-[#1E3A8A] relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="flex items-end justify-between mb-6">
+            <div>
+              <span class="text-xs font-black uppercase tracking-widest text-purple-400">🎵 جديد الموسيقى</span>
+              <h2 class="mt-1 text-3xl font-black text-white">أحدث الأغاني</h2>
+            </div>
+            <a href="#/music" class="text-sm font-bold text-purple-300 hover:text-purple-200">عرض الكل ←</a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            ${getSongs().slice(0,5).map(musicCard).join('')}
+          </div>
+        </div>
+      </section>` : ''}
 
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div class="flex items-end justify-between mb-8">
@@ -790,23 +746,13 @@ window.MASR_SUPABASE = window.supabase.createClient(
         <div id="latestGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </section>
 
-      <section class="bg-white border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <div class="mb-8"><span class="text-xs font-black uppercase tracking-widest text-orange-600">🔥 الأكثر تفاعلًا</span><h2 class="mt-1 text-3xl sm:text-4xl font-black text-[#101B35]">موضوعات رائجة</h2></div>
-          <div id="trendingGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        </div>
-      </section>
-
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div class="text-center mb-10 max-w-2xl mx-auto">
           <span class="text-xs font-black uppercase tracking-widest text-blue-600">استكشف</span>
           <h2 class="mt-1 text-3xl sm:text-4xl font-black text-[#101B35]">التصنيفات الرئيسية</h2>
-          <p class="mt-3 text-slate-600">اختر التصنيف الذي يناسبك لتصفح الأدلة المتخصصة.</p>
         </div>
         <div id="catsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </section>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">${adSlot()}</div>
 
       <section class="bg-gradient-to-b from-slate-50 to-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
@@ -814,55 +760,14 @@ window.MASR_SUPABASE = window.supabase.createClient(
           <div id="featuredGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
         </div>
       </section>
-
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div class="lg:col-span-2">
-            <div class="mb-6"><span class="text-xs font-black uppercase tracking-widest text-blue-600">الأكثر قراءة</span><h2 class="mt-1 text-3xl font-black text-[#101B35]">مقالات يقرأها الجميع</h2></div>
-            <div id="mostRead" class="space-y-4"></div>
-          </div>
-          <aside>
-            <div class="sticky top-24 space-y-6">
-              <div class="bg-[#101B35] rounded-2xl p-6 text-white">
-                <h3 class="text-lg font-black mb-1">خدمات رقمية مفيدة</h3>
-                <p class="text-xs text-slate-300 mb-4">روابط رسمية عامة — تحقّق دائمًا من المصدر.</p>
-                <ul class="space-y-2.5">
-                  ${[
-                    ['بوابة مصر الرقمية','https://digital.gov.eg'],
-                    ['البريد المصري','https://www.egyptpost.org'],
-                    ['وزارة التربية والتعليم','https://moe.gov.eg'],
-                    ['تنظيم الاتصالات','https://www.tra.gov.eg']
-                  ].map(([n,u]) => `<li><a href="${u}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition group"><span class="text-sm font-bold">${n}</span><svg class="w-4 h-4 text-sky-400 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></li>`).join('')}
-                </ul>
-                <p class="mt-4 text-[11px] text-slate-400 leading-relaxed">الروابط لأغراض إرشادية عامة وقد تتغير. تأكد من صحة أي رابط قبل استخدامه.</p>
-              </div>
-              ${adSlot()}
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#101B35] via-[#16243F] to-[#1E3A8A] p-8 sm:p-14 text-center text-white">
-          <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-sky-500/20 blur-3xl"></div>
-          <div class="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-blue-500/20 blur-3xl"></div>
-          <div class="relative max-w-xl mx-auto">
-            <h2 class="text-3xl sm:text-4xl font-black mb-3">اشترك في النشرة البريدية</h2>
-            <p class="text-slate-300 mb-7">أحدث الأدلة والمقالات تصلك مباشرة — بدون إزعاج.</p>
-            <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <input type="email" required placeholder="بريدك الإلكتروني" class="flex-1 px-5 py-3.5 rounded-xl text-slate-900 placeholder-slate-500 bg-white focus:outline-none focus:ring-4 focus:ring-sky-500/30">
-              <button type="submit" class="px-6 py-3.5 bg-sky-500 hover:bg-sky-400 text-white font-bold rounded-xl transition whitespace-nowrap">اشترك</button>
-            </form>
-            <div id="newsletterMsg"></div>
-            <p class="mt-4 text-xs text-slate-400">النموذج يُحفظ محليًا حتى تفعيل خدمة بريد خارجية (مثل Mailchimp). راجع README.</p>
-          </div>
-        </div>
-      </section>
     `;
 
-    document.getElementById('latestGrid').innerHTML = latest(6).map(articleCard).join('');
-    document.getElementById('catsGrid').innerHTML = cats.map(categoryCard).join('');
-    document.getElementById('featuredGrid').innerHTML = featured(2).map(a => {
+    const latestEl = document.getElementById('latestGrid');
+    if (latestEl) latestEl.innerHTML = latest(6).map(articleCard).join('') || `<p class="text-slate-500 col-span-full text-center py-8">لا توجد مقالات منشورة بعد.</p>`;
+    const catsEl = document.getElementById('catsGrid');
+    if (catsEl) catsEl.innerHTML = cats.map(categoryCard).join('');
+    const featEl = document.getElementById('featuredGrid');
+    if (featEl) featEl.innerHTML = featuredA(2).map(a => {
       const c = catOf(a.category);
       return `<a href="#/article/${encodeURIComponent(a.slug)}" class="reveal group relative overflow-hidden rounded-2xl bg-gradient-to-br ${c.gradient} p-8 text-white min-h-[280px] flex flex-col justify-end hover:shadow-2xl transition">
         <div class="absolute top-6 left-6 text-7xl opacity-30 group-hover:scale-110 group-hover:opacity-50 transition-all duration-500">${c.icon}</div>
@@ -871,51 +776,18 @@ window.MASR_SUPABASE = window.supabase.createClient(
         <p class="text-sm text-white/85 line-clamp-2">${ESC(a.excerpt)}</p>
         <span class="mt-4 inline-flex items-center gap-1 text-sm font-bold">اقرأ الدليل ←</span>
       </a>`;
-    }).join('');
-    document.getElementById('trendingGrid').innerHTML = popular(4).map(a => {
-      const c = catOf(a.category);
-      return `<a href="#/article/${encodeURIComponent(a.slug)}" class="reveal group flex gap-4 p-4 bg-slate-50 hover:bg-white rounded-2xl border border-slate-200 hover:border-blue-300 hover:shadow-lg transition">
-        <div class="w-16 h-16 shrink-0 rounded-xl bg-gradient-to-br ${c.gradient} flex items-center justify-center text-2xl">${c.icon}</div>
-        <div class="flex-1 min-w-0">
-          <span class="text-xs font-bold" style="color:${c.color}">${ESC(c.name)}</span>
-          <h3 class="mt-1 font-bold text-[#101B35] group-hover:text-blue-600 line-clamp-2 text-sm leading-snug">${ESC(a.title)}</h3>
-          <div class="mt-1.5 text-xs text-slate-500">${fmtDate(a.date)} · ${(a.views||0).toLocaleString('ar-EG')} قراءة</div>
-        </div>
-      </a>`;
-    }).join('');
-    document.getElementById('mostRead').innerHTML = popular(6).map((a, i) => {
-      const c = catOf(a.category);
-      return `<a href="#/article/${encodeURIComponent(a.slug)}" class="reveal group flex items-center gap-4 p-4 bg-white rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-md transition">
-        <span class="text-2xl font-black text-slate-300 group-hover:text-blue-500 transition w-8 text-center">${String(i+1).padStart(2,'0')}</span>
-        <div class="w-12 h-12 shrink-0 rounded-lg bg-gradient-to-br ${c.gradient} flex items-center justify-center text-xl">${c.icon}</div>
-        <div class="flex-1 min-w-0">
-          <h3 class="font-bold text-[#101B35] group-hover:text-blue-600 line-clamp-1 text-sm">${ESC(a.title)}</h3>
-          <div class="text-xs text-slate-500 mt-0.5">${ESC(c.name)} · ${readTime(a.content)} دقيقة</div>
-        </div>
-      </a>`;
-    }).join('');
+    }).join('') || `<p class="text-slate-500 col-span-full text-center py-8">لا توجد أدلة مميزة بعد.</p>`;
 
-    document.getElementById('heroSearch').addEventListener('submit', e => {
+    const heroSearch = document.getElementById('heroSearch');
+    if (heroSearch) heroSearch.addEventListener('submit', e => {
       e.preventDefault();
       const q = document.getElementById('heroSearchInput').value.trim();
       if (q) go('/search?q=' + encodeURIComponent(q));
     });
-    document.getElementById('newsletterForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const email = e.target.querySelector('input[type=email]').value.trim();
-      const msg = document.getElementById('newsletterMsg');
-      try {
-        const list = JSON.parse(localStorage.getItem('masrguide_newsletter')||'[]');
-        if (!list.includes(email)) list.push(email);
-        localStorage.setItem('masrguide_newsletter', JSON.stringify(list));
-      } catch(_) {}
-      msg.innerHTML = `<div class="mt-3 text-sm text-emerald-200 bg-emerald-900/40 border border-emerald-500/30 rounded-lg px-4 py-2">✅ تم حفظ بريدك محليًا. لتفعيل الاستقبال فعليًا، اربط خدمة بريد (راجع README).</div>`;
-      e.target.reset();
-    });
     initReveal();
   }
 
-  /* ═══════════════════════════════════════════════════════════════
+  /* ══════════════════════════════════════════════════
      VIEW: ARTICLES LIST */
   function renderArticles(app) {
     const cats = getCategories();
@@ -940,14 +812,14 @@ window.MASR_SUPABASE = window.supabase.createClient(
     if (!list.length) {
       grid.innerHTML = '';
       empty.classList.remove('hidden');
-      empty.innerHTML = `<div class="text-6xl mb-4">📄</div><h3 class="text-xl font-black text-slate-800 mb-2">لا توجد مقالات في هذا التصنيف</h3><p class="text-slate-500 mb-6">جرّب تصفح تصنيف آخر.</p><a href="#/articles" class="inline-block px-5 py-2.5 bg-blue-600 text-white rounded-lg font-bold">عرض الكل</a>`;
+      empty.innerHTML = `<div class="text-6xl mb-4">📄</div><h3 class="text-xl font-black text-slate-800 mb-2">لا توجد مقالات في هذا التصنيف</h3><a href="#/articles" class="inline-block mt-4 px-5 py-2.5 bg-blue-600 text-white rounded-lg font-bold">عرض الكل</a>`;
     } else {
       grid.innerHTML = list.map(articleCard).join('');
     }
     initReveal();
   }
 
-  /* ═══════════════════════════════════════════════════════════════
+  /* ══════════════════════════════════════════════════
      VIEW: CATEGORY */
   function renderCategory(app, slug) {
     const c = getCategories().find(x => x.slug === slug);
@@ -973,75 +845,38 @@ window.MASR_SUPABASE = window.supabase.createClient(
     initReveal();
   }
 
-  /* ═══════════════════════════════════════════════════════════════
+  /* ══════════════════════════════════════════════════
      VIEW: ARTICLE */
   function renderArticle(app, slug) {
     const a = artBySlug(slug);
     if (!a) return renderNotFound(app);
     const c = catOf(a.category);
-    const pageUrl = SITE_URL + '#/article/' + encodeURIComponent(a.slug);
+    const pageUrl = location.origin + location.pathname + '#/article/' + encodeURIComponent(a.slug);
 
-    // Record one view per article per browser session in Supabase.
+    // Record view
     try {
-      const viewKey = 'masrguide_view_' + a.slug;
+      const viewKey = 'mg_article_view_' + a.slug;
       if (!sessionStorage.getItem(viewKey)) {
-        let sessionId = sessionStorage.getItem('masrguide_view_session');
-        if (!sessionId) { sessionId = crypto.randomUUID(); sessionStorage.setItem('masrguide_view_session', sessionId); }
-        db.from('article_views').insert({ article_id: a.id, session_id: sessionId }).then(({error}) => {
+        db.from('article_views').insert({ article_id: a.id, session_id: getSessionId() }).then(({error}) => {
           if (!error) sessionStorage.setItem(viewKey, '1');
         });
       }
     } catch(_) {}
 
-    // process content: add IDs to h2 for TOC
+    document.title = (a.seoTitle || a.title) + ' | دليل مصر';
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', a.seoDesc || a.excerpt);
+
     const tmp = document.createElement('div');
     tmp.innerHTML = a.content || '';
     const h2s = tmp.querySelectorAll('h2');
     const toc = [];
     h2s.forEach((h, i) => { const id = 'sec-'+i; h.id = id; toc.push({ id, text: h.textContent.trim() }); });
     const processedHTML = tmp.innerHTML;
-
     const related = artsInCat(a.category).filter(x => x.slug !== a.slug).slice(0, 3);
 
-    // SEO meta
-    document.title = `${a.title} | دليل مصر`;
-    const setMeta = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
-    setMeta('meta[name="description"]', 'content', a.seoDesc || a.excerpt);
-    setMeta('meta[property="og:title"]', 'content', a.seoTitle || a.title);
-    setMeta('meta[property="og:description"]', 'content', a.seoDesc || a.excerpt);
-    setMeta('meta[property="og:type"]', 'content', 'article');
-    setMeta('meta[property="og:url"]', 'content', pageUrl);
-
-    // Schema
-    document.querySelectorAll('script[data-dynamic-schema]').forEach(el => el.remove());
-    const artSchema = document.createElement('script');
-    artSchema.type = 'application/ld+json'; artSchema.setAttribute('data-dynamic-schema','1');
-    artSchema.textContent = JSON.stringify({
-      "@context":"https://schema.org","@type":"Article",
-      "headline": a.title, "description": a.seoDesc || a.excerpt,
-      "author": { "@type":"Person", "name": a.author },
-      "datePublished": a.date, "dateModified": a.updated || a.date,
-      "inLanguage":"ar-EG", "articleSection": c.name,
-      "publisher": { "@type":"Organization", "name":"دليل مصر | Masr Guide" },
-      "mainEntityOfPage": pageUrl
-    });
-    document.head.appendChild(artSchema);
-
-    const bcSchema = document.createElement('script');
-    bcSchema.type = 'application/ld+json'; bcSchema.setAttribute('data-dynamic-schema','1');
-    bcSchema.textContent = JSON.stringify({
-      "@context":"https://schema.org","@type":"BreadcrumbList",
-      "itemListElement":[
-        { "@type":"ListItem", "position":1, "name":"الرئيسية", "item": SITE_URL },
-        { "@type":"ListItem", "position":2, "name": c.name, "item": SITE_URL + '#/category/' + c.slug },
-        { "@type":"ListItem", "position":3, "name": a.title, "item": pageUrl }
-      ]
-    });
-    document.head.appendChild(bcSchema);
-
     const hasImg = a.imageType && a.imageValue;
-    const coverStyle = hasImg && a.imageType === 'url' ? `background-image:url('${ESC(a.imageValue)}');background-size:cover;background-position:center;`
-      : hasImg && a.imageType === 'base64' ? `background-image:url('${a.imageValue}');background-size:cover;background-position:center;` : '';
+    const coverStyle = hasImg ? `background-image:url('${ESC(a.imageValue)}');background-size:cover;background-position:center;` : '';
     const coverCls = hasImg ? '' : `bg-gradient-to-br ${c.gradient}`;
 
     app.innerHTML = `
@@ -1082,23 +917,12 @@ window.MASR_SUPABASE = window.supabase.createClient(
             </div>
 
             <div class="flex items-center justify-between flex-wrap gap-3 mb-8 no-print">
-              <div class="text-sm font-bold text-slate-700">شارك المقال:</div>
-              <div class="flex gap-2">
-                <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#1877F2] hover:bg-[#0e63d4] text-white transition" aria-label="شارك على فيسبوك">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                </a>
-                <a href="https://wa.me/?text=${encodeURIComponent(a.title + ' ' + pageUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#25D366] hover:bg-[#1da851] text-white transition" aria-label="شارك على واتساب">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                </a>
-                <a href="https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(a.title)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#0088CC] hover:bg-[#006da3] text-white transition" aria-label="شارك على تيليجرام">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-                </a>
-                <a href="https://twitter.com/intent/tweet?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(a.title)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-slate-900 hover:bg-black text-white transition" aria-label="شارك على X">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                </a>
-                <button onclick="copyLink('${pageUrl}')" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 transition" aria-label="نسخ الرابط">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                </button>
+              <div class="text-sm font-bold text-slate-700">شارك:</div>
+              <div class="flex gap-2 flex-wrap">
+                <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#1877F2] text-white" aria-label="فيسبوك">f</a>
+                <a href="https://wa.me/?text=${encodeURIComponent(a.title + ' ' + pageUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#25D366] text-white" aria-label="واتساب">w</a>
+                <a href="https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(a.title)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#0088CC] text-white" aria-label="تيليجرام">t</a>
+                <button onclick="copyLink('${pageUrl}')" class="inline-flex items-center justify-center px-3 h-10 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">نسخ الرابط</button>
               </div>
             </div>
 
@@ -1109,36 +933,18 @@ window.MASR_SUPABASE = window.supabase.createClient(
               </details>` : ''}
 
             <div class="prose-ar">${processedHTML}</div>
-
-            <div class="mt-12 p-5 bg-amber-50 border border-amber-200 rounded-xl">
-              <div class="flex items-start gap-3">
-                <span class="text-2xl">📌</span>
-                <div class="text-sm text-amber-900 leading-relaxed">
-                  <strong class="block mb-1">مصادر ومراجع</strong>
-                  ${a.sources && a.sources.length
-                    ? `<ul class="list-disc ps-5 space-y-1">${a.sources.map(s => `<li><a href="${ESC(s.url||'#')}" target="_blank" rel="noopener noreferrer" class="underline">${ESC(s.label||s.url)}</a></li>`).join('')}</ul>`
-                    : `هذا المقال <strong>محتوى تجريبي</strong> لأغراض العرض ولا يستند إلى مصادر خارجية. عند نشر معلومات حقيقية يجب إضافة روابط المصادر الرسمية هنا، مع توثيق تاريخ النشر وآخر تحديث.`}
-                </div>
-              </div>
-            </div>
-
-            ${adSlot()}
           </article>
 
           <aside class="lg:col-span-4 hidden lg:block no-print">
             <div class="sticky top-24 space-y-6">
               ${toc.length ? `<div class="bg-white rounded-2xl border border-slate-200 p-5">
-                <h3 class="font-black text-[#101B35] mb-3 flex items-center gap-2">📑 فهرس المحتويات</h3>
+                <h3 class="font-black text-[#101B35] mb-3">📑 فهرس المحتويات</h3>
                 <ol class="toc space-y-1 text-sm">${toc.map(t => `<li><a href="#${t.id}" class="block px-3 py-1.5 rounded text-slate-700">${ESC(t.text)}</a></li>`).join('')}</ol>
               </div>` : ''}
-
               <div class="bg-gradient-to-br from-[#101B35] to-[#1E3A8A] rounded-2xl p-6 text-white">
                 <h3 class="font-black mb-2">المزيد من ${ESC(c.name)}</h3>
-                <p class="text-sm text-slate-300 mb-4">تصفح أدلة ومواضيع أخرى في نفس التصنيف.</p>
-                <a href="#/category/${c.slug}" class="inline-block px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg text-sm font-bold">عرض التصنيف ←</a>
+                <a href="#/category/${c.slug}" class="inline-block mt-3 px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg text-sm font-bold">عرض التصنيف ←</a>
               </div>
-
-              ${adSlot()}
             </div>
           </aside>
         </div>
@@ -1149,36 +955,22 @@ window.MASR_SUPABASE = window.supabase.createClient(
         </section>` : ''}
       </div>`;
 
-    // TOC active + progress
-    const setTocActive = () => {
-      const secs = document.querySelectorAll('.prose-ar h2[id]');
-      const links = document.querySelectorAll('.toc a');
-      let activeId = null;
-      secs.forEach(s => { if (s.getBoundingClientRect().top < 140) activeId = s.id; });
-      links.forEach(l => { l.classList.toggle('active', l.getAttribute('href') === '#'+activeId); });
-    };
-    window.addEventListener('scroll', setTocActive, { passive:true });
-    setTocActive();
-
-    // Copy link helper
     window.copyLink = function(url) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(() => {
           const t = document.createElement('div');
           t.textContent = '✅ تم نسخ الرابط';
-          t.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#101B35;color:#fff;padding:.75rem 1.5rem;border-radius:.75rem;z-index:9999;font-weight:700;font-size:.875rem;';
+          t.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#101B35;color:#fff;padding:.75rem 1.5rem;border-radius:.75rem;z-index:9999;font-weight:700;';
           document.body.appendChild(t);
           setTimeout(() => t.remove(), 1800);
         });
-      } else {
-        prompt('انسخ الرابط:', url);
-      }
+      } else { prompt('انسخ الرابط:', url); }
     };
     initReveal();
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     VIEW: SEARCH */
+  /* ══════════════════════════════════════════════════
+     VIEW: ARTICLE SEARCH */
   function renderSearch(app, q) {
     const cats = getCategories();
     const { query } = parseHash();
@@ -1189,27 +981,27 @@ window.MASR_SUPABASE = window.supabase.createClient(
         <nav aria-label="breadcrumb" class="text-sm text-slate-500 mb-6">
           <ol class="flex items-center gap-2"><li><a href="#/" class="hover:text-blue-600">الرئيسية</a></li><li aria-hidden="true">/</li><li class="text-slate-800 font-bold">البحث</li></ol>
         </nav>
-        <h1 class="text-3xl sm:text-4xl font-black text-[#101B35] mb-2">البحث</h1>
-        <p class="text-slate-600 mb-8">ابحث في عناوين المقالات ومحتواها.</p>
+        <h1 class="text-3xl sm:text-4xl font-black text-[#101B35] mb-2">البحث في المقالات</h1>
+        <p class="text-slate-600 mb-8">للبحث في الموسيقى، <a href="#/music" class="text-purple-600 font-bold underline">اذهب لقسم الموسيقى</a>.</p>
 
         <form id="searchForm" class="mb-6">
           <div class="flex gap-2 flex-col sm:flex-row">
             <div class="flex-1 relative">
               <svg class="w-5 h-5 absolute top-1/2 -translate-y-1/2 right-4 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
-              <input type="search" name="q" value="${ESC(q)}" placeholder="اكتب كلمة البحث..." class="w-full pr-12 pl-4 py-3.5 border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15" autofocus>
+              <input type="search" name="q" value="${ESC(q)}" placeholder="اكتب كلمة البحث..." class="w-full pr-12 pl-4 py-3.5 border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-blue-500">
             </div>
             <button type="submit" class="px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl">بحث</button>
           </div>
           <div class="mt-3 flex flex-wrap gap-2">
-            <button type="button" data-cat="" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold border transition ${!activeCat?'bg-blue-600 text-white border-blue-600':'bg-white text-slate-700 border-slate-200 hover:border-blue-300'}">الكل</button>
-            ${cats.map(c => `<button type="button" data-cat="${c.slug}" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold border transition ${activeCat===c.slug?'bg-blue-600 text-white border-blue-600':'bg-white text-slate-700 border-slate-200 hover:border-blue-300'}">${c.icon} ${ESC(c.name)}</button>`).join('')}
+            <a href="#/search?q=${encodeURIComponent(q)}" class="px-3 py-1.5 rounded-full text-xs font-bold border ${!activeCat?'bg-blue-600 text-white border-blue-600':'bg-white text-slate-700 border-slate-200'}">الكل</a>
+            ${cats.map(c => `<a href="#/search?q=${encodeURIComponent(q)}&cat=${c.slug}" class="px-3 py-1.5 rounded-full text-xs font-bold border ${activeCat===c.slug?'bg-blue-600 text-white border-blue-600':'bg-white text-slate-700 border-slate-200'}">${c.icon} ${ESC(c.name)}</a>`).join('')}
           </div>
         </form>
 
         <div id="searchResults">
-          ${!q ? `<div class="text-center py-16 text-slate-500"><div class="text-6xl mb-4">🔍</div><p class="text-lg font-bold mb-2">ابدأ بالبحث</p><p class="text-sm">اكتب كلمة مفتاحية للعثور على مقالات ذات صلة.</p></div>`
-          : !results.length ? `<div class="text-center py-16 bg-white rounded-2xl border border-slate-200"><div class="text-6xl mb-4">📭</div><h3 class="text-xl font-black text-slate-800 mb-2">لا توجد نتائج لـ "${ESC(q)}"</h3><p class="text-slate-500 mb-6">حاول استخدام كلمات أخرى، أو تصفح جميع المقالات.</p><div class="flex justify-center gap-3 flex-wrap"><a href="#/search?q=وظائف" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm font-bold">وظائف</a><a href="#/search?q=تعليم" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm font-bold">تعليم</a><a href="#/articles" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-bold">جميع المقالات</a></div></div>`
-          : `<div class="mb-4 text-sm text-slate-600">وُجد <strong class="text-slate-800">${results.length}</strong> نتيجة${activeCat ? ` في <strong>${ESC(catOf(activeCat).name)}</strong>` : ''}.</div>
+          ${!q ? `<div class="text-center py-16 text-slate-500"><div class="text-6xl mb-4">🔍</div><p class="text-lg font-bold">ابدأ بالبحث</p></div>`
+          : !results.length ? `<div class="text-center py-16 bg-white rounded-2xl border border-slate-200"><div class="text-6xl mb-4">📭</div><h3 class="text-xl font-black text-slate-800 mb-2">لا توجد نتائج لـ "${ESC(q)}"</h3><a href="#/articles" class="inline-block mt-4 px-5 py-2.5 bg-blue-600 text-white rounded-lg font-bold">جميع المقالات</a></div>`
+          : `<div class="mb-4 text-sm text-slate-600">وُجد <strong>${results.length}</strong> نتيجة.</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">${results.map(articleCard).join('')}</div>`}
         </div>
       </div>`;
@@ -1219,20 +1011,398 @@ window.MASR_SUPABASE = window.supabase.createClient(
       const catParam = activeCat ? `&cat=${activeCat}` : '';
       go('/search?q=' + encodeURIComponent(nq) + catParam);
     });
-    document.querySelectorAll('.filter-chip').forEach(btn => btn.addEventListener('click', () => {
-      const cat = btn.dataset.cat;
-      const catParam = cat ? `&cat=${cat}` : '';
-      go('/search?q=' + encodeURIComponent(q) + catParam);
-    }));
     initReveal();
   }
 
-  /* ═══════════════════════════════════════════════════════════════
+  /* ══════════════════════════════════════════════════
+     VIEW: MUSIC HUB */
+  async function renderMusicHub(app) {
+    app.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-16"><div class="text-center"><div class="spinner"></div></div></div>`;
+    try {
+      const [featured, egyptian, arabic, gulf, classic] = await Promise.all([
+        getFeaturedSongs(8),
+        getSongsByCategory('egyptian', 8),
+        getSongsByCategory('arabic', 8),
+        getSongsByCategory('gulf', 8),
+        getSongsByCategory('classic', 8)
+      ]);
+      const hasAny = featured.length + egyptian.length + arabic.length + gulf.length + classic.length > 0;
+      app.innerHTML = `
+        <section class="relative overflow-hidden bg-gradient-to-br from-[#101B35] via-[#1E1B4B] to-[#4C1D95]">
+          <div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 20% 20%,#38BDF8 0,transparent 40%),radial-gradient(circle at 80% 80%,#EC4899 0,transparent 40%);"></div>
+          <div class="relative max-w-7xl mx-auto px-4 py-16 lg:py-24">
+            <div class="max-w-3xl mx-auto text-center">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-pink-300 text-xs font-bold mb-6 backdrop-blur">
+                <span class="w-1.5 h-1.5 rounded-full bg-pink-400 animate-pulse"></span>
+                Music Hub — تنزيل الأغاني
+              </div>
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-4">🎵 استكشف الموسيقى</h1>
+              <p class="text-base sm:text-lg text-slate-300 mb-9 max-w-xl mx-auto">ابحث عن أغانيك المفضلة، استمع، وحمّل بترخيص قانوني.</p>
+              <div class="max-w-2xl mx-auto">${musicSearchBar()}</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 py-12">
+          <h2 class="text-2xl font-black text-[#101B35] mb-6">🎼 التصنيفات</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            ${MCATS.map(c => `
+              <a href="#/music/category/${c.slug}" class="reveal group rounded-2xl overflow-hidden bg-gradient-to-br ${c.gradient} p-5 text-white shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all">
+                <div class="text-3xl mb-2">${c.icon}</div>
+                <div class="font-black">${ESC(c.name)}</div>
+                <div class="text-xs text-white/80 mt-1">→ استعرض</div>
+              </a>`).join('')}
+          </div>
+        </section>
+
+        ${featured.length ? `
+        <section class="max-w-7xl mx-auto px-4 py-8">
+          <h2 class="text-2xl font-black text-[#101B35] mb-6">⭐ أغاني مميزة</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">${featured.map(musicCard).join('')}</div>
+        </section>` : ''}
+
+        ${[['egyptian',egyptian],['arabic',arabic],['gulf',gulf],['classic',classic]]
+          .filter(([_,list]) => list.length)
+          .map(([slug,list]) => {
+            const c = catMeta(slug);
+            return `
+            <section class="max-w-7xl mx-auto px-4 py-8">
+              <div class="flex items-end justify-between mb-6">
+                <h2 class="text-2xl font-black text-[#101B35]">${c.icon} أحدث ${ESC(c.name)}</h2>
+                <a href="#/music/category/${slug}" class="text-sm font-bold text-blue-600 hover:text-blue-700">عرض الكل ←</a>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">${list.map(musicCard).join('')}</div>
+            </section>`;
+          }).join('')}
+
+        ${!hasAny ? `
+          <section class="max-w-3xl mx-auto px-4 py-20 text-center">
+            <div class="text-7xl mb-4">🎵</div>
+            <h2 class="text-2xl font-black text-slate-800 mb-2">لا توجد أغاني منشورة بعد</h2>
+            <p class="text-slate-600">أضف أغاني من لوحة الإدارة وستظهر هنا.</p>
+          </section>` : ''}
+      `;
+      bindMusicSearchBar();
+      initReveal();
+    } catch (err) {
+      console.error('[MusicHub]', err);
+      app.innerHTML = `<div class="max-w-2xl mx-auto my-16 p-6 rounded-2xl border border-amber-200 bg-amber-50 text-amber-900">
+        <h1 class="font-black text-xl mb-2">تعذّر تحميل قسم الموسيقى</h1>
+        <p class="text-sm leading-7">تأكد من تشغيل ملف SQL في Supabase أولاً.</p>
+        <button onclick="location.reload()" class="mt-4 px-4 py-2 bg-amber-600 text-white rounded-lg font-bold">إعادة المحاولة</button>
+      </div>`;
+    }
+  }
+
+  /* ══════════════════════════════════════════════════
+     VIEW: MUSIC SEARCH RESULTS */
+  async function renderMusicSearch(app, query) {
+    const q      = query.get('q') || '';
+    const cat    = query.get('cat') || '';
+    const era    = query.get('era') || '';
+    const artist = query.get('artist') || '';
+    const album  = query.get('album') || '';
+
+    app.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-16"><div class="text-center"><div class="spinner"></div></div></div>`;
+
+    let results = [], error = null;
+    try { results = await searchSongs(q, { category:cat, era, artist, album }); }
+    catch (e) { error = e; }
+
+    const buildQ = (patch) => {
+      const params = new URLSearchParams();
+      const merged = { q, cat, era, artist, album, ...patch };
+      Object.entries(merged).forEach(([k,v]) => { if (v) params.set(k, v); });
+      const s = params.toString();
+      return '/music/search' + (s ? '?' + s : '');
+    };
+
+    app.innerHTML = `
+      <div class="max-w-7xl mx-auto px-4 py-10">
+        <nav aria-label="breadcrumb" class="text-sm text-slate-500 mb-6">
+          <ol class="flex items-center gap-2">
+            <li><a href="#/" class="hover:text-blue-600">الرئيسية</a></li>
+            <li>/</li>
+            <li><a href="#/music" class="hover:text-blue-600">الموسيقى</a></li>
+            <li>/</li>
+            <li class="text-slate-800 font-bold">بحث</li>
+          </ol>
+        </nav>
+
+        <h1 class="text-3xl font-black text-[#101B35] mb-4">🎵 البحث في الموسيقى</h1>
+        <div class="max-w-3xl mb-6">${musicSearchBar(q)}</div>
+
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="text-xs font-bold text-slate-500 self-center">التصنيف:</span>
+          <a href="#${buildQ({cat:''})}" class="px-3 py-1.5 rounded-full text-xs font-bold ${!cat?'bg-blue-600 text-white':'bg-white border border-slate-200 text-slate-700 hover:border-blue-300'}">الكل</a>
+          ${MCATS.map(c => `<a href="#${buildQ({cat:c.slug})}" class="px-3 py-1.5 rounded-full text-xs font-bold ${cat===c.slug?'bg-blue-600 text-white':'bg-white border border-slate-200 text-slate-700 hover:border-blue-300'}">${c.icon} ${ESC(c.name)}</a>`).join('')}
+        </div>
+        <div class="flex flex-wrap gap-2 mb-6">
+          <span class="text-xs font-bold text-slate-500 self-center">الحقبة:</span>
+          <a href="#${buildQ({era:''})}" class="px-3 py-1.5 rounded-full text-xs font-bold ${!era?'bg-purple-600 text-white':'bg-white border border-slate-200 text-slate-700 hover:border-purple-300'}">الكل</a>
+          <a href="#${buildQ({era:'modern'})}" class="px-3 py-1.5 rounded-full text-xs font-bold ${era==='modern'?'bg-purple-600 text-white':'bg-white border border-slate-200 text-slate-700 hover:border-purple-300'}">حديثة (2015+)</a>
+          <a href="#${buildQ({era:'classic'})}" class="px-3 py-1.5 rounded-full text-xs font-bold ${era==='classic'?'bg-purple-600 text-white':'bg-white border border-slate-200 text-slate-700 hover:border-purple-300'}">كلاسيكية (قبل 2015)</a>
+        </div>
+
+        ${error ? `<div class="bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 mb-6">فشل تحميل النتائج. حاول تحديث الصفحة.</div>` : ''}
+
+        ${q && !error ? `<div class="mb-4 text-sm text-slate-600">وُجد <strong class="text-slate-800">${results.length}</strong> نتيجة${q?` لـ «${ESC(q)}»`:''}.</div>` : ''}
+
+        ${results.length
+          ? `<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">${results.map(musicCard).join('')}</div>`
+          : (q||cat||era||artist||album) ? `
+            <div class="text-center py-16 bg-white rounded-2xl border border-slate-200">
+              <div class="text-6xl mb-4">📭</div>
+              <h3 class="text-xl font-black text-slate-800 mb-2">لا توجد نتائج مطابقة</h3>
+              <p class="text-slate-500 mb-6">جرّب كلمات مختلفة أو ابحث بدون فلاتر.</p>
+              <div class="flex justify-center gap-3 flex-wrap">
+                <a href="#/music/search?q=${encodeURIComponent(q)}" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm font-bold">مسح الفلاتر</a>
+                <a href="#/music" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-bold">Music Hub</a>
+              </div>
+            </div>` : `
+            <div class="text-center py-16 text-slate-500">
+              <div class="text-6xl mb-4">🔍</div>
+              <p class="text-lg font-bold mb-2">ابدأ البحث</p>
+              <p class="text-sm">اكتب اسم أغنية أو فنان.</p>
+            </div>`}
+      </div>`;
+    bindMusicSearchBar();
+    initReveal();
+  }
+
+  /* ══════════════════════════════════════════════════
+     VIEW: MUSIC CATEGORY */
+  async function renderMusicCategory(app, catSlug) {
+    const c = catMeta(catSlug);
+    app.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-16"><div class="text-center"><div class="spinner"></div></div></div>`;
+    try {
+      const list = await getSongsByCategory(catSlug, 60);
+      app.innerHTML = `
+        <div class="max-w-7xl mx-auto px-4 py-10">
+          <nav aria-label="breadcrumb" class="text-sm text-slate-500 mb-6">
+            <ol class="flex items-center gap-2">
+              <li><a href="#/" class="hover:text-blue-600">الرئيسية</a></li>
+              <li>/</li>
+              <li><a href="#/music" class="hover:text-blue-600">الموسيقى</a></li>
+              <li>/</li>
+              <li class="text-slate-800 font-bold">${ESC(c.name)}</li>
+            </ol>
+          </nav>
+          <div class="rounded-2xl bg-gradient-to-br ${c.gradient} p-8 text-white mb-8">
+            <div class="text-5xl mb-2">${c.icon}</div>
+            <h1 class="text-3xl font-black mb-2">${ESC(c.name)}</h1>
+            <p class="text-white/85">${list.length} أغنية منشورة</p>
+          </div>
+          ${list.length
+            ? `<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">${list.map(musicCard).join('')}</div>`
+            : `<div class="text-center py-16"><div class="text-6xl mb-4">📭</div><p class="text-slate-600">لا توجد أغاني في هذا التصنيف بعد.</p></div>`}
+        </div>`;
+      initReveal();
+    } catch (err) {
+      app.innerHTML = `<div class="max-w-2xl mx-auto my-16 p-6 bg-red-50 rounded-xl text-red-800">فشل تحميل التصنيف.</div>`;
+    }
+  }
+
+  /* ══════════════════════════════════════════════════
+     VIEW: MUSIC ARTIST */
+  async function renderMusicArtist(app, artistName) {
+    const name = decodeURIComponent(artistName);
+    app.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-16"><div class="text-center"><div class="spinner"></div></div></div>`;
+    try {
+      const results = await searchSongs('', { artist: name });
+      app.innerHTML = `
+        <div class="max-w-7xl mx-auto px-4 py-10">
+          <h1 class="text-3xl font-black text-[#101B35] mb-2">🎤 ${ESC(name)}</h1>
+          <p class="text-slate-600 mb-6">${results.length} أغنية</p>
+          ${results.length
+            ? `<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">${results.map(musicCard).join('')}</div>`
+            : `<div class="text-center py-16 text-slate-600">لا توجد أغاني لهذا الفنان.</div>`}
+        </div>`;
+      initReveal();
+    } catch (err) {
+      app.innerHTML = `<div class="max-w-2xl mx-auto my-16 p-6 bg-red-50 rounded-xl text-red-800">فشل تحميل الفنان.</div>`;
+    }
+  }
+
+  /* ══════════════════════════════════════════════════
+     VIEW: SONG PAGE */
+  async function renderSongPage(app, slug) {
+    app.innerHTML = `<div class="max-w-5xl mx-auto px-4 py-16"><div class="text-center"><div class="spinner"></div></div></div>`;
+    let song = null;
+    try { song = await getSongBySlug(slug); } catch(_) {}
+    if (!song) return renderNotFound(app);
+
+    document.title = (song.seo_title || song.title) + ' | دليل مصر موسيقى';
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', song.seo_description || song.description || '');
+
+    trackSongView(song.id);
+    const related = await getRelatedSongs(song, 4);
+    const c = catMeta(song.category);
+    const pageUrl = location.origin + location.pathname + '#/song/' + encodeURIComponent(song.slug);
+    const cover = song.cover_url
+      ? `<img src="${ESC(song.cover_url)}" alt="${ESC(song.title)}" class="w-full h-full object-cover rounded-2xl shadow-2xl">`
+      : `<div class="w-full h-full rounded-2xl bg-gradient-to-br ${c.gradient} flex items-center justify-center text-8xl">${c.icon}</div>`;
+
+    app.innerHTML = `
+      <div class="max-w-5xl mx-auto px-4 py-10">
+        <nav aria-label="breadcrumb" class="text-sm text-slate-500 mb-6">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="#/" class="hover:text-blue-600">الرئيسية</a></li>
+            <li>/</li>
+            <li><a href="#/music" class="hover:text-blue-600">الموسيقى</a></li>
+            <li>/</li>
+            <li><a href="#/music/category/${c.slug}" class="hover:text-blue-600">${ESC(c.name)}</a></li>
+            <li>/</li>
+            <li class="text-slate-800 font-bold line-clamp-1">${ESC(song.title)}</li>
+          </ol>
+        </nav>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-start">
+          <div class="md:col-span-2 aspect-square">${cover}</div>
+          <div class="md:col-span-3">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3" style="background:${c.color}1A;color:${c.color}">${c.icon} ${ESC(c.name)}</span>
+            <h1 class="text-3xl sm:text-4xl font-black text-[#101B35] leading-tight mb-3">${ESC(song.title)}</h1>
+            <p class="text-lg text-slate-700 mb-1">🎤 ${ESC(song.artist)}</p>
+            ${song.album ? `<p class="text-sm text-slate-500 mb-1">💿 ${ESC(song.album)}</p>` : ''}
+            ${song.release_date ? `<p class="text-sm text-slate-500 mb-4">📅 ${fmtDate(song.release_date)}</p>` : ''}
+            ${song.description ? `<p class="text-slate-700 leading-relaxed mb-6">${ESC(song.description)}</p>` : ''}
+
+            <div class="flex flex-wrap gap-3">
+              ${song.listen_url
+                ? `<a href="${ESC(song.listen_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl">▶️ استمع</a>`
+                : ''}
+              ${song.download_url && song.download_licensed
+                ? `<a href="#/download/${encodeURIComponent(song.slug)}" class="inline-flex items-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl">⬇️ تنزيل (مرخّص)</a>`
+                : `<span class="inline-flex items-center gap-2 px-5 py-3 bg-slate-100 text-slate-500 font-bold rounded-xl cursor-not-allowed" title="لا يوجد ترخيص تنزيل">⬇️ غير متاح للتنزيل</span>`}
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center gap-3 flex-wrap">
+              <span class="text-sm font-bold text-slate-700">شارك:</span>
+              <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-[#1877F2] text-white flex items-center justify-center">f</a>
+              <a href="https://wa.me/?text=${encodeURIComponent(song.title+' - '+song.artist+' '+pageUrl)}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-[#25D366] text-white flex items-center justify-center">w</a>
+              <a href="https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(song.title)}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-[#0088CC] text-white flex items-center justify-center">t</a>
+              <button onclick="navigator.clipboard.writeText('${pageUrl}');this.textContent='✓';setTimeout(()=>this.textContent='نسخ',1800)" class="px-3 py-2 rounded-lg bg-slate-200 text-slate-700 text-sm font-bold">نسخ</button>
+            </div>
+          </div>
+        </div>
+
+        ${related.length ? `
+          <section class="mt-16 pt-8 border-t border-slate-200">
+            <h2 class="text-2xl font-black text-[#101B35] mb-6">أغاني مشابهة</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">${related.map(musicCard).join('')}</div>
+          </section>` : ''}
+      </div>`;
+    initReveal();
+  }
+
+  /* ══════════════════════════════════════════════════
+     VIEW: DOWNLOAD GATE */
+  async function renderDownloadGate(app, slug) {
+    app.innerHTML = `<div class="max-w-2xl mx-auto px-4 py-16"><div class="text-center"><div class="spinner"></div></div></div>`;
+    let song = null;
+    try { song = await getSongBySlug(slug); } catch(_) {}
+    if (!song) return renderNotFound(app);
+    if (!song.download_url || !song.download_licensed) {
+      app.innerHTML = `<div class="max-w-2xl mx-auto px-4 py-16 text-center">
+        <div class="text-6xl mb-4">🔒</div>
+        <h1 class="text-2xl font-black text-slate-800 mb-2">التنزيل غير متاح</h1>
+        <p class="text-slate-600 mb-6">هذه الأغنية متاحة للاستماع فقط — لا يوجد ترخيص تنزيل.</p>
+        <a href="#/song/${encodeURIComponent(song.slug)}" class="px-5 py-2.5 bg-blue-600 text-white rounded-xl font-bold">العودة لصفحة الأغنية</a>
+      </div>`;
+      return;
+    }
+
+    let settings = { enabled:true, wait_seconds:15 };
+    try {
+      const { data } = await db.from('site_settings').select('value').eq('key','download_gate').maybeSingle();
+      if (data && data.value) settings = Object.assign(settings, data.value);
+    } catch(_) {}
+
+    const wait = Math.max(3, Math.min(60, Number(settings.wait_seconds)||15));
+    const c = catMeta(song.category);
+    const enabled = settings.enabled !== false;
+
+    app.innerHTML = `
+      <div class="max-w-2xl mx-auto px-4 py-12">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+          <div class="p-8 text-center bg-gradient-to-br ${c.gradient} text-white">
+            <div class="text-6xl mb-3">🎵</div>
+            <h1 class="text-2xl font-black mb-1">${ESC(song.title)}</h1>
+            <p class="text-white/90">${ESC(song.artist)}</p>
+          </div>
+          <div class="p-8 text-center">
+            ${enabled ? `
+              <p id="gateWaitMsg" class="text-slate-700 mb-6">رابط التنزيل المرخّص سيظهر بعد <strong>${wait} ثانية</strong>.</p>
+
+              <div id="gateCountdownWrap" class="flex items-center justify-center mb-6">
+                <div class="relative w-32 h-32">
+                  <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="44" stroke="#E2E8F0" stroke-width="8" fill="none"/>
+                    <circle id="gateCircle" cx="50" cy="50" r="44" stroke="#2563EB" stroke-width="8" fill="none"
+                            stroke-dasharray="276.46" stroke-dashoffset="0" stroke-linecap="round"
+                            style="transition:stroke-dashoffset 1s linear;"/>
+                  </svg>
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <span id="gateCountdown" class="text-4xl font-black text-blue-600">${wait}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="gateReady" class="hidden">
+                <a href="${ESC(song.download_url)}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg rounded-xl shadow-lg">
+                   ⬇️ انتقل إلى التنزيل
+                </a>
+                <p class="text-xs text-slate-500 mt-4">رابط رسمي مرخّص — احترم حقوق الملكية الفكرية.</p>
+              </div>
+            ` : `
+              <p class="text-slate-700 mb-6">التنزيل متاح مباشرة.</p>
+              <a href="${ESC(song.download_url)}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg rounded-xl">
+                 ⬇️ تنزيل مرخّص
+               </a>
+            `}
+
+            <button id="gateBack" class="mt-8 block mx-auto text-sm text-slate-500 hover:text-slate-700">← العودة لصفحة الأغنية</button>
+          </div>
+        </div>
+      </div>`;
+
+    document.getElementById('gateBack').onclick = () => go('/song/' + encodeURIComponent(song.slug));
+
+    if (!enabled) return;
+
+    const circle = document.getElementById('gateCircle');
+    const num = document.getElementById('gateCountdown');
+    const wrap = document.getElementById('gateCountdownWrap');
+    const ready = document.getElementById('gateReady');
+    const msg = document.getElementById('gateWaitMsg');
+    const C = 276.46;
+    let remaining = wait;
+
+    const tick = () => {
+      remaining--;
+      if (remaining <= 0) {
+        clearInterval(iv);
+        if (msg) msg.remove();
+        if (wrap) wrap.remove();
+        if (ready) ready.classList.remove('hidden');
+        trackSongDownload(song.id);
+        return;
+      }
+      if (num) num.textContent = remaining;
+      if (circle) circle.style.strokeDashoffset = C * (1 - remaining/wait);
+    };
+    const iv = setInterval(tick, 1000);
+  }
+
+  /* ══════════════════════════════════════════════════
      VIEW: STATIC PAGES */
   function renderStatic(app, page) {
     const managed = remotePages.find(p => p.slug === page && p.content && p.content.trim());
     if (managed) {
-      document.title = `${managed.title} | دليل مصر`;
+      document.title = managed.title + ' | دليل مصر';
       app.innerHTML = `<div class="max-w-4xl mx-auto px-4 sm:px-6 py-12"><div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-10"><h1 class="text-3xl font-black text-[#101B35] mb-8">${ESC(managed.title)}</h1><div class="prose-ar">${managed.content}</div></div></div>`;
       return;
     }
@@ -1241,26 +1411,23 @@ window.MASR_SUPABASE = window.supabase.createClient(
         title: 'من نحن',
         body: `
           <h2>رسالتنا</h2>
-          <p>دليل مصر منصة معلوماتية عربية تهدف إلى تقديم محتوى واضح ومنظّم يساعد القارئ العربي على اتخاذ قرارات مبنية على معرفة، في مجالات الوظائف والتعليم والتكنولوجيا والخدمات الحكومية والاقتصاد.</p>
-          <h2>مبادئنا التحريرية</h2>
+          <p>دليل مصر منصة معلوماتية عربية تهدف إلى تقديم محتوى واضح ومنظّم في مجالات الوظائف والتعليم والتكنولوجيا والخدمات الحكومية والاقتصاد، إضافة إلى مكتبة موسيقية بروابط رسمية مرخّصة.</p>
+          <h2>مبادئنا</h2>
           <ul>
             <li><strong>الدقة:</strong> لا ننشر معلومات حساسة دون التحقق من المصادر الرسمية.</li>
-            <li><strong>الوضوح:</strong> نفصل بين المحتوى التحريري (شرح وتفسير) والإعلانات الرسمية.</li>
+            <li><strong>احترام حقوق الملكية:</strong> لا نستضيف ملفات موسيقية محمية. روابط الاستماع والتنزيل تشير إلى المصادر الرسمية.</li>
             <li><strong>الشفافية:</strong> نوضح تاريخ النشر والتحديث لكل مقال.</li>
-            <li><strong>الاحترام:</strong> نحترم حقوق الملكية الفكرية ولا ننسخ محتوى محميًا.</li>
           </ul>
-          <h2>تنبيه هام</h2>
-          <blockquote>هذا الموقع في نسخته الحالية يعرض <strong>محتوى تجريبي</strong> لأغراض العرض والتطوير. لا يمثل أي محتوى معروض وظائف حقيقية أو إعلانات حكومية أو مصادر رسمية. عند النشر الفعلي، يجب مراجعة جميع المقالات والتأكد من دقتها قبل النشر.</blockquote>
-          <h2>تواصل معنا</h2>
-          <p>لأي استفسار أو ملاحظة: <a href="#/contact">صفحة التواصل</a></p>
+          <h2>تواصل</h2>
+          <p>لأي استفسار: <a href="#/contact">صفحة التواصل</a></p>
         `
       },
       contact: {
         title: 'اتصل بنا',
         body: `
-          <p class="text-lg">لديك سؤال أو ملاحظة أو ترغب في التعاون معنا؟ يسعدنا تواصلك.</p>
+          <p class="text-lg">لديك سؤال أو ملاحظة؟ يسعدنا تواصلك.</p>
           <div class="my-8 bg-amber-50 border border-amber-200 rounded-xl p-5">
-            <p class="text-sm text-amber-900 leading-relaxed"><strong>⚠️ تنبيه:</strong> النموذج أدناه هو نموذج عرض فقط. لا يرسل بيانات حتى يتم ربط خدمة بريد أو نموذج خارجي (مثل Formspree أو EmailJS). راجع README للتفعيل.</p>
+            <p class="text-sm text-amber-900 leading-relaxed"><strong>⚠️ تنبيه:</strong> النموذج أدناه نموذج عرض فقط. لا يرسل بيانات حتى يتم ربط خدمة بريد خارجية.</p>
           </div>
           <form id="contactForm" class="space-y-4 max-w-xl">
             <div><label class="field-label">الاسم</label><input required class="field-input" type="text" name="name" placeholder="اسمك الكريم"></div>
@@ -1270,61 +1437,42 @@ window.MASR_SUPABASE = window.supabase.createClient(
             <button type="submit" class="btn btn-primary w-full">إرسال</button>
             <div id="contactMsg"></div>
           </form>
-          <h2 class="mt-12">البريد المباشر</h2>
-          <p>يمكنك مراسلتنا على: <strong dir="ltr">contact@example.com</strong> (استبدل بعنوانك الحقيقي)</p>
         `
       },
       privacy: {
         title: 'سياسة الخصوصية',
         body: `
-          <p>نحن في دليل مصر نحترم خصوصيتك ونلتزم بحماية بياناتك. توضح هذه السياسة كيفية تعاملنا مع المعلومات عند زيارتك للموقع.</p>
+          <p>نحن في دليل مصر نحترم خصوصيتك.</p>
           <h2>المعلومات التي نجمعها</h2>
           <ul>
-            <li><strong>بيانات محلية:</strong> تُدار المقالات والتصنيفات عبر قاعدة بيانات Supabase، وتُستخدم جلسة المتصفح لتسجيل قراءة المقال مرة واحدة خلال الجلسة.</li>
-            <li><strong>تحليلات:</strong> النسخة الحالية <strong>لا تستخدم</strong> أي خدمة تحليلات خارجية. عند تفعيل Google Analytics أو خدمة مشابهة، سيُحدَّث هذا القسم بإفصاح كامل.</li>
-            <li><strong>إعلانات:</strong> الإعلانات <strong>معطّلة</strong> في النسخة الحالية. عند تفعيلها عبر شبكة إعلانات (مثل AdSense)، ستُضاف معلومات عن ملفات تعريف الارتباط التي تستخدمها هذه الشبكة.</li>
+            <li><strong>بيانات Supabase:</strong> تُدار المقالات والأغاني عبر قاعدة بيانات Supabase.</li>
+            <li><strong>جلسة المتصفح:</strong> تُستخدم لتسجيل قراءة/مشاهدة مرة واحدة لكل محتوى في الجلسة.</li>
+            <li><strong>تحليلات:</strong> لا نستخدم حاليًا خدمة تحليلات خارجية.</li>
+            <li><strong>إعلانات:</strong> معطّلة افتراضيًا. عند التفعيل سيُحدَّث هذا القسم.</li>
           </ul>
           <h2>حقوقك</h2>
-          <ul>
-            <li>يمكنك مسح جميع البيانات المحلية بحذف بيانات الموقع من إعدادات متصفحك.</li>
-            <li>يمكنك طلب حذف بريدك من قائمة النشرة (عند تفعيل خدمة بريد حقيقية).</li>
-          </ul>
-          <h2>التواصل</h2>
-          <p>لأي استفسار بخصوص الخصوصية، تواصل معنا عبر <a href="#/contact">صفحة التواصل</a>.</p>
-          <p class="text-sm text-slate-500 mt-8"><em>آخر تحديث: هذا المستند تمهيدي ويحتاج مراجعة قانونية قبل النشر الفعلي.</em></p>
+          <p>يمكنك مسح البيانات المحلية من إعدادات متصفحك.</p>
         `
       },
       terms: {
         title: 'شروط الاستخدام',
         body: `
-          <p>باستخدامك لموقع دليل مصر، فإنك توافق على الشروط التالية. يُرجى قراءتها بعناية.</p>
+          <p>باستخدامك الموقع فإنك توافق على الشروط التالية.</p>
           <h2>طبيعة المحتوى</h2>
           <ul>
-            <li>جميع المقالات في النسخة الحالية <strong>محتوى تجريبي</strong> لأغراض العرض والتطوير.</li>
-            <li>لا يُعتبر أي محتوى معروض إعلانًا رسميًا أو وظيفة حقيقية أو استشارة قانونية أو مالية.</li>
-            <li>عند نشر معلومات حقيقية، يجب التحقق منها من المصادر الرسمية قبل الاعتماد عليها.</li>
+            <li>المحتوى إرشادي وليس استشارة قانونية أو مالية.</li>
+            <li>تحقق من المصادر الرسمية قبل الاعتماد على أي معلومة.</li>
           </ul>
-          <h2>حدود المسؤولية</h2>
+          <h2>الموسيقى</h2>
           <ul>
-            <li>يُقدَّم المحتوى "كما هو" دون ضمانات صريحة أو ضمنية.</li>
-            <li>لا يتحمل الموقع مسؤولية أي قرارات تُتخذ بناءً على المحتوى المعروض.</li>
-            <li>المستخدم مسؤول عن التحقق من دقة أي معلومة قبل الاعتماد عليها.</li>
+            <li>لا نستضيف ملفات موسيقية محمية. كل روابط الاستماع والتنزيل تشير إلى مصادر رسمية مرخّصة.</li>
+            <li>عند رؤية رابط لا يعمل أو يخالف الحقوق، يرجى <a href="#/contact">إبلاغنا</a>.</li>
           </ul>
           <h2>الملكية الفكرية</h2>
-          <p>جميع المقالات والأدلة المنشورة على الموقع محمية بحقوق الملكية الفكرية. لا يجوز نسخها أو إعادة نشرها دون إذن كتابي، باستثناء الاقتباسات القصيرة مع ذكر المصدر.</p>
-          <h2>الاستخدام المسموح</h2>
-          <ul>
-            <li>يُمنع استخدام الموقع في أي نشاط غير قانوني.</li>
-            <li>يُمنع محاولة الوصول غير المصرح به إلى أنظمة الموقع.</li>
-            <li>يُمنع نشر محتوى مسيء أو مضلل عبر نماذج التواصل.</li>
-          </ul>
-          <h2>التعديلات</h2>
-          <p>نحتفظ بالحق في تعديل هذه الشروط في أي وقت. استمرار استخدامك للموقع بعد التعديلات يعني موافقتك عليها.</p>
-          <p class="text-sm text-slate-500 mt-8"><em>آخر تحديث: هذا المستند تمهيدي ويحتاج مراجعة قانونية قبل النشر الفعلي.</em></p>
+          <p>جميع المقالات محمية. لا يجوز نسخها دون إذن.</p>
         `
       }
     }[page];
-
     if (!content) return renderNotFound(app);
     app.innerHTML = `
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -1338,12 +1486,11 @@ window.MASR_SUPABASE = window.supabase.createClient(
     const form = document.getElementById('contactForm');
     if (form) form.addEventListener('submit', e => {
       e.preventDefault();
-      const msg = document.getElementById('contactMsg');
-      msg.innerHTML = `<div class="mt-4 text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">⚠️ هذا نموذج عرض — لا يُرسل بيانات. لتفعيل الاستقبال، اربط خدمة نموذج خارجية (راجع README).</div>`;
+      document.getElementById('contactMsg').innerHTML = `<div class="mt-4 text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">⚠️ نموذج عرض — لا يُرسل بيانات.</div>`;
     });
   }
 
-  /* ═══════════════════════════════════════════════════════════════
+  /* ══════════════════════════════════════════════════
      VIEW: NOT FOUND */
   function renderNotFound(app) {
     document.title = 'الصفحة غير موجودة | دليل مصر';
@@ -1354,19 +1501,26 @@ window.MASR_SUPABASE = window.supabase.createClient(
       <div class="flex flex-wrap justify-center gap-3">
         <a href="#/" class="btn btn-primary">الصفحة الرئيسية</a>
         <a href="#/articles" class="btn btn-secondary">تصفح المقالات</a>
+        <a href="#/music" class="btn btn-secondary">🎵 الموسيقى</a>
       </div>
     </div>`;
   }
 
-  /* ═══════════════════════════════════════════════════════════════
+  /* ══════════════════════════════════════════════════
      INIT */
   async function init() {
     const app = document.getElementById('app');
+    renderLoadingOrError(app, null);
     try {
       await loadRemoteContent();
+      contentError = null;
     } catch (error) {
-      console.error('[Masr Guide Supabase]', error);
-      app.innerHTML = `<div class="max-w-2xl mx-auto my-16 p-6 rounded-2xl border border-amber-200 bg-amber-50 text-amber-900"><h1 class="font-black text-xl mb-2">تعذر الاتصال بقاعدة البيانات</h1><p class="text-sm leading-7">لم نتمكن من تحميل محتوى دليل مصر حاليًا. حاول تحديث الصفحة لاحقًا.</p></div>`;
+      console.error('[Masr Guide]', error);
+      contentError = error;
+      // Still render header/footer so navigation works
+      renderHeader();
+      renderFooter();
+      renderLoadingOrError(app, error);
       return;
     }
     renderHeader();
@@ -1385,4 +1539,4 @@ window.MASR_SUPABASE = window.supabase.createClient(
 })();
 </script>
 </body>
-</html>
+  </html>
